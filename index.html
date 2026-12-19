@@ -1,64 +1,24 @@
-<section class="ed-access" aria-label="Support and Mentorship">
-  <div class="ed-wrap">
-    <header class="ed-head">
-      <p class="ed-kicker">27ED &middot; ADVISORY &amp; SUPPORT</p>
-      <h2 class="ed-title">Work With Me</h2>
-      <p class="ed-sub">
-        Direct access for readers, candidates, and operators. Transparent pricing with instant Razorpay checkout.
-      </p>
-    </header>
-
-    <div class="ed-cards">
-      <article class="ed-card">
-        <div class="ed-meta">
-          <span>01</span>
-          <span>APPRECIATION</span>
-        </div>
-        <h3>Thank You</h3>
-        <div class="ed-price">
-          <span class="ed-currency">&#8377;</span>1
-        </div>
-        <p class="ed-copy">
-          A nominal token of support for breakdowns, revision sheets, and study notes shared on the channel.
-        </p>
-        <ul class="ed-points">
-          <li>Instant confirmation</li>
-          <li>No recurring billing</li>
-        </ul>
-        <a
-          class="ed-cta ed-cta--ghost"
-          href="https://rzp.io/rzp/4cunnmE"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Contribute &#8377;1 &rarr;
+<section class="wm" aria-label="Support and Connect">
+  <div class="wm-wrap">
+    <div class="wm-cards">
+      <article class="wm-card wm-card--blue">
+        <span class="wm-tag">Appreciation</span>
+        <h3 class="wm-name">Thank You</h3>
+        <p class="wm-price"><span class="wm-cur">&#8377;</span>1</p>
+        <a class="wm-btn wm-btn--blue" href="https://rzp.io/rzp/4cunnmE" target="_blank" rel="noopener noreferrer">
+          Thank &#8377;1
         </a>
       </article>
 
-      <article class="ed-card ed-card--primary">
-        <div class="ed-meta">
-          <span>02</span>
-          <span class="ed-pill">1-ON-1 SESSION</span>
-        </div>
-        <h3>27 Mentorship</h3>
-        <div class="ed-price">
-          <span class="ed-currency">&#8377;</span>2,500
-          <span class="ed-unit">/ hour</span>
-        </div>
-        <p class="ed-copy">
-          Focused, practical guidance on exam strategy, career positioning, or technical prep. Share your agenda and preferred slot after checkout.
-        </p>
-        <ul class="ed-points">
-          <li>60-minute private call</li>
-          <li>Tailored Q&amp;A and next steps</li>
+      <article class="wm-card wm-card--green">
+        <span class="wm-tag">1-on-1</span>
+        <h3 class="wm-name">27 Connect</h3>
+        <p class="wm-price"><span class="wm-cur">&#8377;</span>2,500<span class="wm-unit">/ hour</span></p>
+        <ul class="wm-list">
+          <li>60 Minutes Video Call</li>
         </ul>
-        <a
-          class="ed-cta ed-cta--solid"
-          href="https://rzp.io/rzp/sMKGMHkR"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Book Mentorship &rarr;
+        <a class="wm-btn wm-btn--green" href="https://rzp.io/rzp/sMKGMHkR" target="_blank" rel="noopener noreferrer">
+          Book 27 Connect
         </a>
       </article>
     </div>
@@ -66,179 +26,107 @@
 </section>
 
 <style>
-  .ed-access {
-    --paper: #f7f6f2;
-    --surface: #ffffff;
-    --ink: #111315;
-    --muted: #5c626a;
-    --line: #e2e0d8;
-    --accent: #9a7432;
-    --accent-ink: #ffffff;
+  .wm {
+    --paper: #f8f7f4;
+    --ink: #1a1d20;
+    --muted: #666b72;
+    --line: #e4e2db;
 
     background: var(--paper);
     color: var(--ink);
-    padding: 88px 24px;
+    padding: 72px 24px;
     font-family: "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
     border-top: 1px solid var(--line);
     border-bottom: 1px solid var(--line);
   }
+  .wm *, .wm *::before, .wm *::after { box-sizing: border-box; }
 
-  .ed-wrap {
-    max-width: 980px;
-    margin: 0 auto;
-  }
+  .wm-wrap { max-width: 920px; margin: 0 auto; }
 
-  .ed-head {
-    max-width: 600px;
-    margin-bottom: 48px;
-  }
-
-  .ed-kicker {
-    margin: 0 0 12px;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.18em;
-    color: var(--accent);
-  }
-
-  .ed-title {
-    margin: 0 0 14px;
-    font-size: clamp(2.1rem, 4vw, 3rem);
-    line-height: 1.08;
-    letter-spacing: -0.03em;
-    font-weight: 600;
-    font-family: Georgia, "Times New Roman", serif;
-  }
-
-  .ed-sub {
-    margin: 0;
-    font-size: 1rem;
-    line-height: 1.65;
-    color: var(--muted);
-  }
-
-  .ed-cards {
+  .wm-cards {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 24px;
+    gap: 20px;
     align-items: stretch;
   }
 
-  .ed-card {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 4px;
-    padding: 32px;
+  .wm-card {
     display: flex;
     flex-direction: column;
+    padding: 36px;
+    border: 1px solid;
+    border-radius: 14px;
   }
+  .wm-card--blue  { background: #eaf0f6; border-color: #d3dfeb; --dot: #7d96ac; }
+  .wm-card--green { background: #eaf0ea; border-color: #d3e0d6; --dot: #7d9a86; }
 
-  .ed-card--primary {
-    border-color: var(--ink);
-    box-shadow: 0 16px 40px rgba(17, 19, 21, 0.06);
+  .wm-tag {
+    align-self: flex-start;
+    margin-bottom: 28px;
+    padding: 4px 12px;
+    font-size: 12px;
+    font-weight: 500;
+    background: #fff;
+    border: 1px solid;
+    border-radius: 999px;
   }
+  .wm-card--blue  .wm-tag { color: #4f6580; border-color: #d3dfeb; }
+  .wm-card--green .wm-tag { color: #4f6b58; border-color: #d3e0d6; }
 
-  .ed-meta {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.14em;
-    color: var(--muted);
-    padding-bottom: 18px;
-    border-bottom: 1px solid var(--line);
-    margin-bottom: 22px;
-  }
+  .wm-name { margin: 0 0 8px; font-size: 1.25rem; font-weight: 600; letter-spacing: -0.01em; }
 
-  .ed-pill {
-    color: var(--accent);
-  }
-
-  .ed-card h3 {
-    margin: 0 0 10px;
-    font-size: 1.35rem;
-    font-weight: 600;
-    letter-spacing: -0.015em;
-  }
-
-  .ed-price {
+  .wm-price {
     display: flex;
     align-items: baseline;
     gap: 4px;
-    font-size: 2.35rem;
+    margin: 0 0 20px;
+    font-size: 2.6rem;
     font-weight: 600;
     letter-spacing: -0.03em;
-    margin-bottom: 16px;
     font-variant-numeric: tabular-nums;
   }
+  .wm-cur { font-size: 1.5rem; font-weight: 500; color: var(--ink); }
+  .wm-unit { margin-left: 6px; font-size: 0.95rem; font-weight: 400; letter-spacing: 0; color: var(--muted); }
 
-  .ed-currency {
-    font-size: 1.5rem;
-    color: var(--muted);
-    font-weight: 500;
-  }
-
-  .ed-unit {
-    font-size: 0.95rem;
-    color: var(--muted);
-    font-weight: 400;
-    margin-left: 4px;
-  }
-
-  .ed-copy {
-    margin: 0 0 20px;
-    font-size: 0.95rem;
-    line-height: 1.65;
-    color: var(--muted);
-  }
-
-  .ed-points {
+  .wm-list {
     list-style: none;
+    margin: 0 0 32px;
     padding: 0;
-    margin: 0 0 28px;
     display: grid;
-    gap: 8px;
-    font-size: 0.88rem;
-    color: var(--ink);
+    gap: 10px;
+    font-size: 0.92rem;
+  }
+  .wm-list li { display: flex; align-items: center; gap: 10px; }
+  .wm-list li::before {
+    content: "";
+    flex: none;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--dot);
   }
 
-  .ed-points li::before {
-    content: "\2014 ";
-    color: var(--accent);
-  }
-
-  .ed-cta {
+  .wm-btn {
     margin-top: auto;
-    display: inline-flex;
+    display: flex;
     justify-content: center;
     align-items: center;
-    padding: 13px 18px;
-    border-radius: 3px;
-    text-decoration: none;
-    font-size: 0.92rem;
+    padding: 14px 18px;
+    border-radius: 10px;
+    font-size: 0.93rem;
     font-weight: 600;
-    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-  }
-
-  .ed-cta--ghost {
-    color: var(--ink);
-    border: 1px solid var(--line);
-    background: transparent;
-  }
-
-  .ed-cta--ghost:hover {
-    border-color: var(--ink);
-  }
-
-  .ed-cta--solid {
+    text-decoration: none;
+    color: #fff;
     background: var(--ink);
-    color: var(--accent-ink);
     border: 1px solid var(--ink);
+    transition: background-color 0.15s ease, border-color 0.15s ease;
   }
+  .wm-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+  .wm-btn--blue:hover  { background: #3c4f64; border-color: #3c4f64; }
+  .wm-btn--green:hover { background: #3c5444; border-color: #3c5444; }
 
-  .ed-cta--solid:hover {
-    background: var(--accent);
-    border-color: var(--accent);
+  @media (max-width: 480px) {
+    .wm { padding: 48px 16px; }
+    .wm-card { padding: 28px; }
   }
 </style>
