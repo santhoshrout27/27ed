@@ -1,33 +1,64 @@
-<section class="store-section" aria-label="Support and Mentorship">
-  <div class="store-inner">
-    <p class="store-eyebrow">DIRECT ACCESS</p>
-    <h2 class="store-heading">Support &amp; Mentorship</h2>
-    <p class="store-subtitle">Clean, straightforward checkout options for appreciation and 1-on-1 guidance.</p>
+<section class="ed-access" aria-label="Support and Mentorship">
+  <div class="ed-wrap">
+    <header class="ed-head">
+      <p class="ed-kicker">27ED &middot; ADVISORY &amp; SUPPORT</p>
+      <h2 class="ed-title">Work With Me</h2>
+      <p class="ed-sub">
+        Direct access for readers, candidates, and operators. Transparent pricing with instant Razorpay checkout.
+      </p>
+    </header>
 
-    <div class="store-grid">
-      <article class="store-card">
-        <div class="store-card-top">
-          <span class="store-tag">01 / TIP</span>
-          <span class="store-badge">Instant</span>
+    <div class="ed-cards">
+      <article class="ed-card">
+        <div class="ed-meta">
+          <span>01</span>
+          <span>APPRECIATION</span>
         </div>
         <h3>Thank You</h3>
-        <p class="store-price">₹1</p>
-        <p class="store-desc">Optional token of appreciation for notes, breakdowns, or resources.</p>
-        <a class="store-btn store-btn--outline" href="https://rzp.io/rzp/4cunnmE" target="_blank" rel="noopener noreferrer">
-          Send ₹1
+        <div class="ed-price">
+          <span class="ed-currency">&#8377;</span>1
+        </div>
+        <p class="ed-copy">
+          A nominal token of support for breakdowns, revision sheets, and study notes shared on the channel.
+        </p>
+        <ul class="ed-points">
+          <li>Instant confirmation</li>
+          <li>No recurring billing</li>
+        </ul>
+        <a
+          class="ed-cta ed-cta--ghost"
+          href="https://rzp.io/rzp/4cunnmE"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Contribute &#8377;1 &rarr;
         </a>
       </article>
 
-      <article class="store-card store-card--featured">
-        <div class="store-card-top">
-          <span class="store-tag">02 / 1-ON-1</span>
-          <span class="store-badge store-badge--sky">Most Popular</span>
+      <article class="ed-card ed-card--primary">
+        <div class="ed-meta">
+          <span>02</span>
+          <span class="ed-pill">1-ON-1 SESSION</span>
         </div>
         <h3>27 Mentorship</h3>
-        <p class="store-price">₹2,500 <span>/ hour</span></p>
-        <p class="store-desc">Focused 1-on-1 guidance. Share your agenda, timezone, and preferred slot after payment.</p>
-        <a class="store-btn store-btn--primary" href="https://rzp.io/rzp/sMKGMHkR" target="_blank" rel="noopener noreferrer">
-          Book Mentorship
+        <div class="ed-price">
+          <span class="ed-currency">&#8377;</span>2,500
+          <span class="ed-unit">/ hour</span>
+        </div>
+        <p class="ed-copy">
+          Focused, practical guidance on exam strategy, career positioning, or technical prep. Share your agenda and preferred slot after checkout.
+        </p>
+        <ul class="ed-points">
+          <li>60-minute private call</li>
+          <li>Tailored Q&amp;A and next steps</li>
+        </ul>
+        <a
+          class="ed-cta ed-cta--solid"
+          href="https://rzp.io/rzp/sMKGMHkR"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Book Mentorship &rarr;
         </a>
       </article>
     </div>
@@ -35,171 +66,179 @@
 </section>
 
 <style>
-  .store-section {
-    --bg-page: #ffffff;
-    --bg-card: #ffffff;
-    --bg-tint: #f0f9ff;
-    --text-main: #0f172a;
-    --text-muted: #475569;
-    --border-subtle: #cbd5e1;
-    --sky: #0284c7;
-    --sky-dark: #0369a1;
-    --sky-soft: #e0f2fe;
+  .ed-access {
+    --paper: #f7f6f2;
+    --surface: #ffffff;
+    --ink: #111315;
+    --muted: #5c626a;
+    --line: #e2e0d8;
+    --accent: #9a7432;
+    --accent-ink: #ffffff;
 
-    background: var(--bg-page);
-    color: var(--text-main);
-    padding: 76px 24px;
-    font-family: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    padding: 88px 24px;
+    font-family: "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
   }
 
-  .store-inner {
+  .ed-wrap {
     max-width: 980px;
     margin: 0 auto;
-    text-align: center;
   }
 
-  .store-eyebrow {
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.16em;
-    color: var(--sky);
-    margin: 0 0 10px;
-    text-transform: uppercase;
+  .ed-head {
+    max-width: 600px;
+    margin-bottom: 48px;
   }
 
-  .store-heading {
-    font-size: clamp(2rem, 4vw, 2.85rem);
-    line-height: 1.15;
-    letter-spacing: -0.025em;
+  .ed-kicker {
     margin: 0 0 12px;
-    font-weight: 800;
-    color: var(--text-main);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    color: var(--accent);
   }
 
-  .store-subtitle {
-    color: var(--text-muted);
-    font-size: 1.05rem;
-    line-height: 1.6;
-    margin: 0 auto 44px;
-    max-width: 580px;
+  .ed-title {
+    margin: 0 0 14px;
+    font-size: clamp(2.1rem, 4vw, 3rem);
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    font-weight: 600;
+    font-family: Georgia, "Times New Roman", serif;
   }
 
-  .store-grid {
+  .ed-sub {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.65;
+    color: var(--muted);
+  }
+
+  .ed-cards {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
     gap: 24px;
-    text-align: left;
+    align-items: stretch;
   }
 
-  .store-card {
-    background: var(--bg-card);
-    border: 1px solid var(--border-subtle);
-    border-radius: 10px;
-    padding: 30px 28px;
+  .ed-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 32px;
     display: flex;
     flex-direction: column;
-    gap: 12px;
-    box-shadow: 0 6px 20px rgba(2, 132, 199, 0.06);
-    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
   }
 
-  .store-card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 12px 28px rgba(2, 132, 199, 0.12);
+  .ed-card--primary {
+    border-color: var(--ink);
+    box-shadow: 0 16px 40px rgba(17, 19, 21, 0.06);
   }
 
-  .store-card--featured {
-    background: linear-gradient(180deg, var(--bg-tint) 0%, #ffffff 48%);
-    border: 2px solid var(--sky);
-  }
-
-  .store-card-top {
+  .ed-meta {
     display: flex;
-    align-items: center;
     justify-content: space-between;
-    gap: 8px;
-  }
-
-  .store-tag {
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    color: var(--text-muted);
-  }
-
-  .store-badge {
-    font-size: 12px;
+    align-items: center;
+    font-size: 11px;
     font-weight: 600;
-    padding: 4px 10px;
-    border-radius: 999px;
-    background: #f1f5f9;
-    color: var(--text-main);
+    letter-spacing: 0.14em;
+    color: var(--muted);
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 22px;
   }
 
-  .store-badge--sky {
-    background: var(--sky-soft);
-    color: var(--sky-dark);
+  .ed-pill {
+    color: var(--accent);
   }
 
-  .store-card h3 {
-    margin: 2px 0 0;
-    font-size: 1.5rem;
-    font-weight: 700;
+  .ed-card h3 {
+    margin: 0 0 10px;
+    font-size: 1.35rem;
+    font-weight: 600;
     letter-spacing: -0.015em;
-    color: var(--text-main);
   }
 
-  .store-price {
-    margin: 0;
-    font-size: 2rem;
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    color: var(--text-main);
+  .ed-price {
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+    font-size: 2.35rem;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    margin-bottom: 16px;
+    font-variant-numeric: tabular-nums;
   }
 
-  .store-price span {
-    font-size: 1rem;
+  .ed-currency {
+    font-size: 1.5rem;
+    color: var(--muted);
     font-weight: 500;
-    color: var(--text-muted);
   }
 
-  .store-desc {
-    margin: 0 0 12px;
-    color: var(--text-muted);
-    font-size: 0.98rem;
-    line-height: 1.6;
-    flex: 1;
+  .ed-unit {
+    font-size: 0.95rem;
+    color: var(--muted);
+    font-weight: 400;
+    margin-left: 4px;
   }
 
-  .store-btn {
-    display: block;
-    text-align: center;
-    text-decoration: none;
+  .ed-copy {
+    margin: 0 0 20px;
+    font-size: 0.95rem;
+    line-height: 1.65;
+    color: var(--muted);
+  }
+
+  .ed-points {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 28px;
+    display: grid;
+    gap: 8px;
+    font-size: 0.88rem;
+    color: var(--ink);
+  }
+
+  .ed-points li::before {
+    content: "\2014 ";
+    color: var(--accent);
+  }
+
+  .ed-cta {
+    margin-top: auto;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
     padding: 13px 18px;
-    border-radius: 6px;
-    font-weight: 700;
-    font-size: 0.98rem;
-    transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    border-radius: 3px;
+    text-decoration: none;
+    font-size: 0.92rem;
+    font-weight: 600;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
   }
 
-  .store-btn--outline {
-    background: #ffffff;
-    border: 1.5px solid var(--sky);
-    color: var(--sky-dark);
+  .ed-cta--ghost {
+    color: var(--ink);
+    border: 1px solid var(--line);
+    background: transparent;
   }
 
-  .store-btn--outline:hover {
-    background: var(--bg-tint);
+  .ed-cta--ghost:hover {
+    border-color: var(--ink);
   }
 
-  .store-btn--primary {
-    background: var(--sky);
-    border: 1.5px solid var(--sky);
-    color: #ffffff;
+  .ed-cta--solid {
+    background: var(--ink);
+    color: var(--accent-ink);
+    border: 1px solid var(--ink);
   }
 
-  .store-btn--primary:hover {
-    background: var(--sky-dark);
-    border-color: var(--sky-dark);
+  .ed-cta--solid:hover {
+    background: var(--accent);
+    border-color: var(--accent);
   }
 </style>
