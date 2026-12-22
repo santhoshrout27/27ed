@@ -31,7 +31,7 @@
   header {
     position: sticky; top: 0; z-index: 10;
     display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-    gap: 12px; padding: 0 max(24px, calc((100% - 1000px) / 2));
+    gap: 12px; padding: 0 max(24px, calc((100% - 1232px) / 2));
     min-height: 68px; background: #000; border-bottom: 1px solid var(--line);
   }
   .logo { display: flex; align-items: baseline; gap: 3px; text-decoration: none; color: #fff; font: italic 700 26px/1 "Inter", "Segoe UI", Arial, sans-serif; }
@@ -92,6 +92,11 @@
   .session ul { list-style: none; margin: 0 0 16px; padding: 4px 16px; background: #090909; border: 1px solid #1f1f1f; border-radius: 10px; }
   .session li { padding: 12px 0; line-height: 1.8; border-bottom: 1px solid #1a1a1a; }
   .session li:last-child { border-bottom: 0; }
+  .files { list-style: none; margin: 0; padding: 0; }
+  .files li { padding: 14px 2px; line-height: 1.6; border-bottom: 1px solid #1f1f1f; }
+  .files li:last-child { border-bottom: 0; }
+  .files a { color: var(--ink); text-decoration: none; transition: color .25s; }
+  .files a:hover { color: #9fdfe3; }
   .session a { color: var(--ink); text-decoration: none; transition: color .25s; }
   .session a:hover { color: #9fdfe3; }
 
@@ -99,7 +104,7 @@
   nav a, .eyebrow, .start, .logo { font-family: "JetBrains Mono", Consolas, monospace; }
   nav a { text-transform: uppercase; letter-spacing: .16em; font-size: .8rem; }
   .logo { font-style: normal; }
-  #home { max-width: 1048px; min-height: calc(100vh - 68px); border: 0; align-content: center; }
+  #home { max-width: 1280px; min-height: calc(100vh - 68px); border: 0; align-content: center; }
   #home.open { display: grid; }
   .eyebrow { color: var(--muted); letter-spacing: .24em; font-size: .8rem; }
   h1 { margin: 24px 0; font-size: clamp(2.6rem, 6.2vw, 4.4rem); line-height: 1.02; letter-spacing: -.03em; font-weight: 600; }
@@ -107,9 +112,9 @@
   .start { display: inline-block; margin-top: 24px; padding: 18px 32px; background: var(--ink); color: #000; text-decoration: none; letter-spacing: .18em; font-size: .85rem; }
   @media (max-width: 760px) { nav { gap: 16px; } }
   #home { grid-template-columns: 1.15fr 1fr; align-items: center; gap: 48px; }
-  .lens { position: relative; width: 100%; max-width: 460px; aspect-ratio: 1; justify-self: end; }
+  .lens { position: relative; width: 100%; max-width: 414px; aspect-ratio: 1; justify-self: end; }
   .lens canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-  @media (min-width: 1100px) { .lens { transform: translateX(48px); } }
+  @media (min-width: 1300px) { .lens { transform: translateX(46px); } }
   @media (max-width: 760px) { #home { grid-template-columns: 1fr; } .lens { justify-self: center; max-width: 340px; } }
 </style>
 </head>
@@ -391,6 +396,17 @@
 <li>Paper 6: Integrated Business Solutions<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/6-IBS-MTP_MAY24_SR2.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/6-IBS-ans-MTP_MAY24_SR2.pdf" target="_blank" rel="noopener">Answers</a></li>
 </ul></details>
 </details>
+    <details class="group"><summary>MCQ Booklets</summary>
+      <ul class="files">
+        <li><a href="https://resource.cdn.icai.org/90961bos-aps4227-p1.pdf" target="_blank" rel="noopener">Paper 1: Financial Reporting</a></li>
+        <li><a href="https://resource.cdn.icai.org/90962bos-aps4227-p2.pdf" target="_blank" rel="noopener">Paper 2: Advanced Financial Management</a></li>
+        <li><a href="https://resource.cdn.icai.org/90963bos-aps4227-p3.pdf" target="_blank" rel="noopener">Paper 3: Advanced Auditing, Assurance and Professional Ethics</a></li>
+        <li><a href="https://resource.cdn.icai.org/90964bos-aps4227-p4.pdf" target="_blank" rel="noopener">Paper 4: Direct Tax Laws &amp; International Taxation</a></li>
+        <li><a href="https://resource.cdn.icai.org/90965bos-aps4227-p5.pdf" target="_blank" rel="noopener">Paper 5: Indirect Tax Laws</a></li>
+        <li><a href="https://resource.cdn.icai.org/84527bos68115a.pdf" target="_blank" rel="noopener">Law</a></li>
+        <li><a href="https://resource.cdn.icai.org/84528bos68115b.pdf" target="_blank" rel="noopener">SCPM (Costing)</a></li>
+      </ul>
+    </details>
   </section>
 
   <section id="cma-final">
