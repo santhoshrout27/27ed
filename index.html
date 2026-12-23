@@ -252,6 +252,7 @@
   #focus-tracker { max-width: none; padding: 14px 16px; }
   .top { position: relative; justify-content: flex-start; gap: 14px; margin-bottom: 10px; }
   .top h2 { font-size: 1.9rem; }
+  #resetCells { font: inherit; letter-spacing: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
   .top .todo { margin: 0; }
   #jump { color-scheme: dark; font: inherit; color: var(--ink); background: #0e0e0e; border: 1px solid #333; border-radius: 999px; padding: 9px 14px; }
   #now { margin-left: auto; padding: 5px 16px 5px 5px; gap: 12px; border-radius: 14px; }
@@ -264,6 +265,18 @@
   @media (max-width: 760px) { .top .todo { position: static; } #todoPanel { top: calc(100% + 8px); left: 0; width: 100%; } }
   #auth { font: 600 .8rem "Space Grotesk", sans-serif; color: var(--ink); background: #0e0e0e; border: 1px solid #5ce1e6; border-radius: 999px; padding: 8px 14px; cursor: pointer; white-space: nowrap; }
   #auth:hover { background: #5ce1e6; color: #000; }
+  #account { width: min(380px, calc(100vw - 32px)); padding: 24px; color: var(--ink); background: #0e0e0e; border: 1px solid #2c4a4d; border-radius: 22px; }
+  #account::backdrop { background: rgba(0,0,0,.75); }
+  #account h3 { margin: 0 0 16px; }
+  #account form { display: grid; gap: 10px; }
+  #account label { display: grid; gap: 4px; font-size: .85rem; color: var(--muted); }
+  #account input { font: inherit; color: var(--ink); background: #090909; border: 1px solid #333; border-radius: 10px; padding: 10px 12px; }
+  #account button { font: 600 .9rem "Space Grotesk", sans-serif; color: var(--ink); background: #090909; border: 1px solid #333; border-radius: 10px; padding: 11px; cursor: pointer; }
+  #account button[type=submit] { background: #5ce1e6; border-color: #5ce1e6; color: #00201f; }
+  #account button.link { background: none; border: 0; padding: 4px; color: #9fdfe3; }
+  #account button:disabled { opacity: .5; cursor: default; }
+  #account [hidden] { display: none; }
+  #accountMsg { margin: 0; min-height: 1.2em; font-size: .85rem; color: #9fdfe3; }
 </style>
 </head>
 <body>
@@ -298,9 +311,24 @@
       </div>
     </div>
     <a href="#connect">Connect</a>
-    <button type="button" id="auth" hidden>Sign in with Google</button>
+    <button type="button" id="auth" hidden>Sign in</button>
   </nav>
 </header>
+
+<dialog id="account" aria-labelledby="accountTitle">
+  <h3 id="accountTitle">Sign in</h3>
+  <form id="accountForm">
+    <button type="button" id="google">Continue with Google</button>
+    <label>Email <input type="email" id="email" autocomplete="email" required></label>
+    <label>Password <input type="password" id="password" autocomplete="current-password" minlength="6" required></label>
+    <label id="againRow" hidden>Confirm password <input type="password" id="again" autocomplete="new-password" minlength="6"></label>
+    <p id="accountMsg" role="status"></p>
+    <button type="submit" id="submit">Sign in</button>
+    <button type="button" class="link" id="forgot">Forgot password?</button>
+    <button type="button" class="link" id="swap">New here? Create an account</button>
+    <button type="button" class="link" id="closeAccount">Close</button>
+  </form>
+</dialog>
 
 <main>
   <section id="home" class="open">
@@ -620,8 +648,8 @@
     <h2>Timer</h2>
     <div class="box timer">
       <div class="chips" id="presets">
-        <button type="button" data-min="25" aria-pressed="true">25 min</button>
-        <button type="button" data-min="50" aria-pressed="false">50 min</button>
+        <button type="button" data-min="30" aria-pressed="true">30 min</button>
+        <button type="button" data-min="60" aria-pressed="false">60 min</button>
         <button type="button" data-min="90" aria-pressed="false">90 min</button>
         <label>Custom <input type="number" id="custom" min="1" max="300" placeholder="min"></label>
       </div>
@@ -631,7 +659,7 @@
           <circle id="arc" cx="100" cy="100" r="92" pathLength="100" transform="rotate(-90 100 100)"/>
           <g id="orbit"><circle class="dot" cx="100" cy="8" r="6"/></g>
         </svg>
-        <div id="clock" role="timer">25:00</div>
+        <div id="clock" role="timer">30:00</div>
       </div>
       <div class="chips">
         <button type="button" id="go" class="main">Start</button>
@@ -642,7 +670,7 @@
 
   <section id="focus-tracker">
     <div class="top">
-      <h2>Tracker</h2>
+      <h2><button type="button" id="resetCells" title="Reset cell sizes">Tracker</button></h2>
       <div class="todo">
       <button type="button" id="todoBtn" aria-expanded="false" aria-controls="todoPanel">To-do list</button>
       <div id="todoPanel">
@@ -826,7 +854,7 @@ mountSearchLens(document.getElementById("search-lens"), { backgroundColor: "tran
 // Focus: countdown timer
 (function () {
   function $(id) { return document.getElementById(id); }
-  var length = 25 * 60, left = length, end = 0, tick = null;
+  var length = 30 * 60, left = length, end = 0, tick = null;
   function pad(n) { return (n < 10 ? "0" : "") + n; }
   function paint() { $("clock").textContent = pad(Math.floor(left / 60)) + ":" + pad(left % 60); move(); }
   function move() {
@@ -857,9 +885,17 @@ mountSearchLens(document.getElementById("search-lens"), { backgroundColor: "tran
     end = Date.now() + left * 1000; tick = setInterval(step, 250); this.textContent = "Pause"; glide();
   };
   $("reset").onclick = reset;
+  // move a saved 25 or 50 minute preset to 30 or 60, once
+  try {
+    if (!localStorage.getItem("27ed-presets")) {
+      var old = localStorage.getItem("27ed-timer");
+      if (old === "25" || old === "50") localStorage.setItem("27ed-timer", old === "25" ? 30 : 60);
+      localStorage.setItem("27ed-presets", "30-60-90");
+    }
+  } catch (e) {}
   window.reloadTimer27 = function () {
-    var min = 25;
-    try { min = +localStorage.getItem("27ed-timer") || 25; } catch (e) {}
+    var min = 30;
+    try { min = +localStorage.getItem("27ed-timer") || 30; } catch (e) {}
     if (tick || left < length) return;
     length = min * 60; reset();
     document.querySelectorAll("#presets button").forEach(function (b) { b.setAttribute("aria-pressed", +b.dataset.min === min); });
@@ -1009,6 +1045,13 @@ mountSearchLens(document.getElementById("search-lens"), { backgroundColor: "tran
     draw();
   };
   draw();
+  // clicking the Tracker heading puts every column and row back to its normal size
+  $("resetCells").onclick = function () {
+    size = {};
+    save("27ed-sizes", size);
+    fit();
+    for (var r = -1; r < 24; r++) tall(r);
+  };
   window.reload27 = function () {
     todos = load("27ed-todos", []); notes = load("27ed-hours", {}); size = load("27ed-sizes", {});
     $("todos").textContent = ""; todos.forEach(function (t) { addTodo(t); }); count(); draw();
@@ -1029,7 +1072,7 @@ const btn = document.getElementById("auth");
 const KEYS = { todos: "27ed-todos", notes: "27ed-hours", sizes: "27ed-sizes", timer: "27ed-timer" };
 const read = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } };
 const write = (k, v) => localStorage.setItem(k, JSON.stringify(v));
-const local = () => ({ todos: read(KEYS.todos, []), notes: read(KEYS.notes, {}), sizes: read(KEYS.sizes, {}), timer: read(KEYS.timer, 25) });
+const local = () => ({ todos: read(KEYS.todos, []), notes: read(KEYS.notes, {}), sizes: read(KEYS.sizes, {}), timer: read(KEYS.timer, 30) });
 const stable = v => JSON.stringify(v, (k, x) => x && typeof x === "object" && !Array.isArray(x) ? Object.fromEntries(Object.entries(x).sort()) : x);
 
 // one cloud document each for tasks, sizes and timer, plus one per month of hourly notes
@@ -1084,7 +1127,7 @@ async function start() {
     const owner = read("27ed-owner", null);
     let now = local();
     const before = stable(now);
-    if (owner && owner !== user.uid) now = { todos: [], notes: {}, sizes: {}, timer: 25 };
+    if (owner && owner !== user.uid) now = { todos: [], notes: {}, sizes: {}, timer: 30 };
     let next;
     if (owner === user.uid) {
       const base = read("27ed-base", now);
@@ -1122,13 +1165,65 @@ async function start() {
 
   U.onAuthStateChanged(auth, u => {
     user = u; ready = false; btn.hidden = false;
-    btn.textContent = u ? "Syncing…" : "Sign in with Google";
-    if (u) sync();
+    btn.textContent = u ? "Syncing…" : "Sign in";
+    if (u) { dialog.close(); sync(); }
   });
+
+  // sign in or create an account
+  const el = id => document.getElementById(id);
+  const dialog = el("account"), msg = el("accountMsg");
+  let creating = false;
+  const errors = {
+    "auth/email-already-in-use": "This email already has an account. Sign in instead.",
+    "auth/invalid-credential": "Wrong email or password.",
+    "auth/weak-password": "Use a longer password (at least 6 characters).",
+    "auth/password-does-not-meet-requirements": "Use a stronger password.",
+    "auth/invalid-email": "Enter a valid email address.",
+    "auth/too-many-requests": "Too many tries. Wait a little and try again.",
+    "auth/network-request-failed": "No connection. Check your internet and try again.",
+    "auth/popup-blocked": "Allow pop-ups for this site, then try again.",
+    "auth/popup-closed-by-user": ""
+  };
+  function mode(create) {
+    creating = create;
+    el("accountTitle").textContent = el("submit").textContent = create ? "Create account" : "Sign in";
+    el("swap").textContent = create ? "Have an account? Sign in" : "New here? Create an account";
+    el("againRow").hidden = !create;
+    el("again").required = create;
+    el("again").disabled = !create;
+    el("forgot").hidden = create;
+    el("password").autocomplete = create ? "new-password" : "current-password";
+    msg.textContent = "";
+  }
+  async function attempt(action) {
+    msg.textContent = "";
+    el("submit").disabled = el("google").disabled = true;
+    try { await action(); }
+    catch (e) { msg.textContent = errors[e.code] ?? "Something went wrong (" + e.code + ")."; }
+    el("submit").disabled = el("google").disabled = false;
+  }
+  el("swap").onclick = () => mode(!creating);
+  el("closeAccount").onclick = () => dialog.close();
+  el("google").onclick = () => attempt(() => U.signInWithPopup(auth, new U.GoogleAuthProvider()));
+  el("accountForm").onsubmit = e => {
+    e.preventDefault();
+    const email = el("email").value.trim(), pass = el("password").value;
+    if (creating && pass !== el("again").value) { msg.textContent = "The passwords don't match."; return; }
+    attempt(() => (creating ? U.createUserWithEmailAndPassword : U.signInWithEmailAndPassword)(auth, email, pass));
+  };
+  el("forgot").onclick = () => {
+    if (!el("email").reportValidity()) return;
+    attempt(async () => {
+      await U.sendPasswordResetEmail(auth, el("email").value.trim());
+      msg.textContent = "If that email has an account, a reset link is on its way.";
+    });
+  };
 
   btn.onclick = async () => {
     if (!user) {
-      U.signInWithPopup(auth, new U.GoogleAuthProvider()).catch(e => alert("Sign-in failed: " + e.code));
+      el("accountForm").reset();
+      mode(false);
+      dialog.showModal();
       return;
     }
     push();
