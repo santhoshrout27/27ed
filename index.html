@@ -999,7 +999,7 @@ mountSearchLens(document.getElementById("search-lens"), { backgroundColor: "tran
     g.ondblclick = function () { delete size[key]; save("27ed-sizes", size); apply(); };
     cell.appendChild(g);
   }
-  var sheet = document.querySelector(".sheet"), picked = null, rows, cols, count_ = 0, first;
+  var sheet = document.querySelector(".sheet"), picked = null, rows, cols, count_ = 0, first; var back = 0;
   function fit() {
     var total = 0;
     cols.forEach(function (c, i) { c.style.width = width(i) + "px"; total += width(i); });
@@ -1038,12 +1038,18 @@ mountSearchLens(document.getElementById("search-lens"), { backgroundColor: "tran
   function draw() {
     var today = new Date(), table = $("hours");
     shown = iso(today);
-    first = picked || today;
+    var target = picked || today, start = new Date(target.getFullYear(), target.getMonth(), target.getDate() - 7);
+    Object.keys(notes).forEach(function (k) {
+      var d = k.slice(0, 10).split("-"), day = new Date(+d[0], d[1] - 1, +d[2]);
+      if (day < start) start = day;
+    });
+    first = start;
+    back = Math.round((Date.UTC(target.getFullYear(), target.getMonth(), target.getDate()) - Date.UTC(start.getFullYear(), start.getMonth(), start.getDate())) / 864e5);
     $("nowNum").textContent = today.getDate();
     $("nowMon").textContent = today.toLocaleDateString("en-GB", { month: "short" });
     $("nowDay").textContent = today.toLocaleDateString("en-GB", { weekday: "long" });
     $("nowFull").textContent = today.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
-    $("jump").value = iso(first);
+    $("jump").value = iso(target);
     table.textContent = "";
     table.appendChild(document.createElement("colgroup"));
     rows = []; cols = []; count_ = 0;
@@ -1061,9 +1067,22 @@ mountSearchLens(document.getElementById("search-lens"), { backgroundColor: "tran
       edges(time, 0, h);
     }
     for (var r = -1; r < 24; r++) tall(r);
-    addDays(30);
-    sheet.scrollLeft = 0;
+    addDays(back + 30);
+    toTarget();
   }
+  // put today (or the picked date) right after the Time column
+  function toTarget() {
+    var x = 0;
+    for (var i = 1; i <= back; i++) x += width(i);
+    sheet.scrollLeft = x;
+  }
+  // the sheet can only scroll while it is on screen, so do it each time the Tracker is opened
+  var seen = false;
+  new ResizeObserver(function () {
+    var now = sheet.clientWidth > 0;
+    if (now && !seen) toTarget();
+    seen = now;
+  }).observe(sheet);
   sheet.addEventListener("scroll", function () {
     if (sheet.clientWidth && sheet.scrollWidth - sheet.scrollLeft - sheet.clientWidth < 800) addDays(14);
   });
@@ -1223,7 +1242,7 @@ async function start() {
     "auth/too-many-requests": "Too many tries. Wait a little and try again.",
     "auth/network-request-failed": "No connection. Check your internet and try again.",
     "auth/popup-blocked": "Allow pop-ups for this site, then try again.",
-    "auth/popup-closed-by-user": ""
+    "auth/popup-closed-by-user": "The Google window closed before sign-in finished. Please try again (auth/popup-closed-by-user)."
   };
   function mode(create) {
     creating = create;
