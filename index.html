@@ -265,18 +265,29 @@
   @media (max-width: 760px) { .top .todo { position: static; } #todoPanel { top: calc(100% + 8px); left: 0; width: 100%; } }
   #auth { font: 600 .8rem "Space Grotesk", sans-serif; color: var(--ink); background: #0e0e0e; border: 1px solid #5ce1e6; border-radius: 999px; padding: 8px 14px; cursor: pointer; white-space: nowrap; }
   #auth:hover { background: #5ce1e6; color: #000; }
-  #account { width: min(380px, calc(100vw - 32px)); padding: 24px; color: var(--ink); background: #0e0e0e; border: 1px solid #2c4a4d; border-radius: 22px; }
-  #account::backdrop { background: rgba(0,0,0,.75); }
-  #account h3 { margin: 0 0 16px; }
-  #account form { display: grid; gap: 10px; }
-  #account label { display: grid; gap: 4px; font-size: .85rem; color: var(--muted); }
-  #account input { font: inherit; color: var(--ink); background: #090909; border: 1px solid #333; border-radius: 10px; padding: 10px 12px; }
-  #account button { font: 600 .9rem "Space Grotesk", sans-serif; color: var(--ink); background: #090909; border: 1px solid #333; border-radius: 10px; padding: 11px; cursor: pointer; }
-  #account button[type=submit] { background: #5ce1e6; border-color: #5ce1e6; color: #00201f; }
-  #account button.link { background: none; border: 0; padding: 4px; color: #9fdfe3; }
-  #account button:disabled { opacity: .5; cursor: default; }
-  #account [hidden] { display: none; }
-  #accountMsg { margin: 0; min-height: 1.2em; font-size: .85rem; color: #9fdfe3; }
+  #userBox { position: relative; }
+  #auth.user { display: flex; align-items: center; gap: 7px; }
+  #auth.user::before { content: ""; width: 14px; height: 14px; flex: none; background: currentColor; clip-path: path("M7 0a3.5 3.5 0 1 1 0 7a3.5 3.5 0 1 1 0-7ZM0 14c0-3.5 3-5.5 7-5.5s7 2 7 5.5Z"); }
+  #authName:empty { display: none; }
+  #authName { max-width: 14ch; overflow: hidden; text-overflow: ellipsis; }
+  #userMenu { position: absolute; right: 0; top: 100%; z-index: 30; padding-top: 8px; }
+  #userMenu[hidden] { display: none; }
+  @media (max-width: 760px) { #userBox { position: static; } #userMenu { right: 16px; } }
+  #userMenu div { display: grid; min-width: 200px; padding: 6px; background: #0e0e0e; border: 1px solid #2c4a4d; border-radius: 14px; }
+  #userMenu button { font: 600 .85rem "Space Grotesk", sans-serif; text-align: left; white-space: nowrap; color: var(--ink); background: none; border: 0; border-radius: 8px; padding: 11px 12px; cursor: pointer; }
+  #userMenu button:hover, #userMenu button:focus-visible { background: #1c2c2e; }
+  #account, #profile { width: min(380px, calc(100vw - 32px)); padding: 24px; color: var(--ink); background: #0e0e0e; border: 1px solid #2c4a4d; border-radius: 22px; }
+  #account::backdrop, #profile::backdrop { background: rgba(0,0,0,.75); }
+  #account h3, #profile h3 { margin: 0 0 16px; }
+  #account form, #profile form { display: grid; gap: 10px; }
+  #account label, #profile label { display: grid; gap: 4px; font-size: .85rem; color: var(--muted); }
+  #account input, #profile input { font: inherit; color: var(--ink); background: #090909; border: 1px solid #333; border-radius: 10px; padding: 10px 12px; }
+  #account button, #profile button { font: 600 .9rem "Space Grotesk", sans-serif; color: var(--ink); background: #090909; border: 1px solid #333; border-radius: 10px; padding: 11px; cursor: pointer; }
+  #account button[type=submit], #profile button[type=submit] { background: #5ce1e6; border-color: #5ce1e6; color: #00201f; }
+  #account button.link, #profile button.link { background: none; border: 0; padding: 4px; color: #9fdfe3; }
+  #account button:disabled, #profile button:disabled { opacity: .5; cursor: default; }
+  #account [hidden], #profile [hidden] { display: none; }
+  #accountMsg, #profileMsg { margin: 0; min-height: 1.2em; font-size: .85rem; color: #9fdfe3; }
 </style>
 </head>
 <body>
@@ -311,9 +322,26 @@
       </div>
     </div>
     <a href="#connect">Connect</a>
-    <button type="button" id="auth" hidden>Sign in</button>
+    <div id="userBox">
+      <button type="button" id="auth" hidden><span id="authName">Sign in</span></button>
+      <div id="userMenu" hidden><div>
+        <button type="button" id="openSettings">Account settings</button>
+        <button type="button" id="signOut">Sign out</button>
+      </div></div>
+    </div>
   </nav>
 </header>
+
+<dialog id="profile" aria-labelledby="profileTitle">
+  <h3 id="profileTitle">Choose your username</h3>
+  <form id="profileForm">
+    <label>Username <input type="text" id="username" required minlength="3" maxlength="20" pattern="[A-Za-z0-9_]+" autocomplete="off" autocapitalize="none" spellcheck="false" title="Letters, numbers and _ only"></label>
+    <p id="profileMsg" role="status"></p>
+    <button type="submit" id="saveName">Save username</button>
+    <button type="button" class="link" id="resetPass">Change password by email</button>
+    <button type="button" class="link" id="closeProfile">Close</button>
+  </form>
+</dialog>
 
 <dialog id="account" aria-labelledby="accountTitle">
   <h3 id="accountTitle">Sign in</h3>
@@ -1045,6 +1073,15 @@ mountSearchLens(document.getElementById("search-lens"), { backgroundColor: "tran
     draw();
   };
   draw();
+  // Enter goes to the cell below, Shift+Enter makes a new line; touch keyboards keep Enter as a new line
+  $("hours").addEventListener("keydown", function (e) {
+    if (e.key !== "Enter" || e.shiftKey || e.ctrlKey || e.altKey || e.metaKey || e.isComposing) return;
+    if (e.target.tagName !== "TEXTAREA" || matchMedia("(pointer: coarse)").matches) return;
+    e.preventDefault();
+    var cell = e.target.parentNode, row = cell.parentNode.nextElementSibling;
+    var next = row && row.cells[cell.cellIndex] && row.cells[cell.cellIndex].querySelector("textarea");
+    if (next) next.focus();
+  });
   // clicking the Tracker heading puts every column and row back to its normal size
   $("resetCells").onclick = function () {
     size = {};
@@ -1069,6 +1106,7 @@ const firebaseConfig = {
 };
 
 const btn = document.getElementById("auth");
+const label = text => { document.getElementById("authName").textContent = text; };
 const KEYS = { todos: "27ed-todos", notes: "27ed-hours", sizes: "27ed-sizes", timer: "27ed-timer" };
 const read = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } };
 const write = (k, v) => localStorage.setItem(k, JSON.stringify(v));
@@ -1111,7 +1149,7 @@ async function start() {
       sent[id] = v;
       jobs.push(F.setDoc(F.doc(db, "users", user.uid, "data", id), { v }).catch(e => { delete sent[id]; throw e; }));
     }
-    if (jobs.length) Promise.all(jobs).then(() => write("27ed-base", state), () => { btn.textContent = "Sync failed"; });
+    if (jobs.length) Promise.all(jobs).then(() => write("27ed-base", state), () => { btn.title = "Sync failed"; btn.style.borderColor = "#ff7b7b"; });
   }
 
   async function pull() {
@@ -1153,9 +1191,10 @@ async function start() {
     ready = true;
     push();
   }
+  // a red border on the username means the last sync failed
   const sync = () => pull().then(
-    () => { btn.textContent = "Sign out"; btn.title = "Signed in as " + user.email; },
-    e => { console.error(e); btn.textContent = "Sync failed"; });
+    () => { btn.title = "Signed in as " + user.email; btn.style.borderColor = ""; },
+    e => { console.error(e); btn.title = "Sync failed"; btn.style.borderColor = "#ff7b7b"; });
 
   window.sync27 = () => { clearTimeout(wait); wait = setTimeout(push, 800); };
   document.addEventListener("visibilitychange", () => {
@@ -1165,8 +1204,10 @@ async function start() {
 
   U.onAuthStateChanged(auth, u => {
     user = u; ready = false; btn.hidden = false;
-    btn.textContent = u ? "Syncing…" : "Sign in";
-    if (u) { dialog.close(); sync(); }
+    btn.classList.toggle("user", !!u);
+    label(u ? "" : "Sign in");
+    menu.hidden = true;
+    if (u) { dialog.close(); sync(); loadName(); }
   });
 
   // sign in or create an account
@@ -1219,20 +1260,86 @@ async function start() {
     });
   };
 
-  btn.onclick = async () => {
+  // unique usernames: "usernames/<lowercase>" reserves a name, "profiles/<uid>" holds yours
+  const menu = el("userMenu"), box = el("userBox"), nameBox = el("profile"), note = el("profileMsg");
+  let username = "";
+  function showName(name) {
+    username = name;
+    label(name || "Set username");
+  }
+  function openProfile() {
+    menu.hidden = true;
+    el("profileTitle").textContent = username ? "Account settings" : "Choose your username";
+    el("username").value = username;
+    el("resetPass").hidden = !user.providerData.some(p => p.providerId === "password");
+    note.textContent = "Signed in as " + user.email;
+    nameBox.showModal();
+  }
+  async function loadName() {
+    const uid = user.uid, saved = read("27ed-name", null);
+    showName(saved && saved.uid === uid ? saved.name : "");
+    try {
+      const snap = await F.getDocFromServer(F.doc(db, "profiles", uid));
+      if (!user || user.uid !== uid) return;
+      showName(snap.exists() ? snap.data().name : "");
+      if (snap.exists()) write("27ed-name", { uid, name: username });
+      else openProfile();
+    } catch (e) { console.error(e); }
+  }
+  el("profileForm").onsubmit = async e => {
+    e.preventDefault();
+    const name = el("username").value, uid = user.uid;
+    const nameRef = F.doc(db, "usernames", name.toLowerCase()), mine = F.doc(db, "profiles", uid);
+    el("saveName").disabled = true;
+    note.textContent = "Saving…";
+    try {
+      await F.runTransaction(db, async t => {
+        const taken = await t.get(nameRef), before = await t.get(mine);
+        if (taken.exists() && taken.data().uid !== uid) throw { code: "taken" };
+        const old = before.exists() ? before.data().name.toLowerCase() : "";
+        if (old && old !== name.toLowerCase()) t.delete(F.doc(db, "usernames", old));
+        if (!taken.exists()) t.set(nameRef, { uid });
+        t.set(mine, { name });
+      });
+      showName(name);
+      write("27ed-name", { uid, name });
+      nameBox.close();
+    } catch (err) {
+      note.textContent = err.code === "taken" ? "That username is taken. Try another." : "Could not save (" + err.code + ").";
+    }
+    el("saveName").disabled = false;
+  };
+  el("closeProfile").onclick = () => nameBox.close();
+  el("resetPass").onclick = async () => {
+    try { await U.sendPasswordResetEmail(auth, user.email); note.textContent = "Check your email for the link."; }
+    catch (e) { note.textContent = "Could not send (" + e.code + ")."; }
+  };
+  el("openSettings").onclick = openProfile;
+  // the menu opens on mouse hover, or on click and tap
+  let hovered = 0;
+  box.onpointerenter = e => { if (user && e.pointerType === "mouse") { menu.hidden = false; hovered = Date.now(); } };
+  box.onpointerleave = e => { if (e.pointerType === "mouse") menu.hidden = true; };
+  document.addEventListener("click", e => { if (!box.contains(e.target)) menu.hidden = true; });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") menu.hidden = true; });
+
+  btn.onclick = () => {
     if (!user) {
       el("accountForm").reset();
       mode(false);
       dialog.showModal();
       return;
     }
+    menu.hidden = Date.now() - hovered > 400 && !menu.hidden;
+  };
+  el("signOut").onclick = async () => {
+    menu.hidden = true;
     push();
     const saved = await Promise.race([F.waitForPendingWrites(db).then(() => ready), new Promise(r => setTimeout(r, 4000, false))]);
     if (!saved && !confirm("Some changes are not synced yet and will be lost. Sign out anyway?")) return;
     ready = false;
     await U.signOut(auth);
     // remove this person's data from the browser, for shared computers
-    [...Object.values(KEYS), "27ed-owner", "27ed-base"].forEach(k => localStorage.removeItem(k));
+    [...Object.values(KEYS), "27ed-owner", "27ed-base", "27ed-name"].forEach(k => localStorage.removeItem(k));
     await F.terminate(db);
     await F.clearIndexedDbPersistence(db).catch(() => {});
     location.reload();
