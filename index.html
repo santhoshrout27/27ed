@@ -303,6 +303,43 @@
   @keyframes badge-sheen { 0%, 55% { transform: translateX(-100%); } 85%, 100% { transform: translateX(100%); } }
   @media (prefers-reduced-motion: reduce) { #badge::after { display: none; } }
   #hours textarea.editing:focus { outline-color: #fff; }
+  .ptitle { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+  .vip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 6px; background: #d9ccf7; color: #111; font-size: .72rem; font-weight: 700; letter-spacing: .08em; line-height: 1.4; }
+  .vip svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
+  .group > summary .ptitle { flex: 1; justify-content: space-between; }
+  .connect { width: 100%; max-width: 780px; margin: 0 auto; }
+  .connect h2, .connect .intro, .connect .safe { text-align: center; }
+  .connect .intro { margin: 0 0 36px; color: var(--muted); }
+  .plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 20px; }
+  .plan { display: flex; flex-direction: column; padding: 32px; background: #0e0e0e; border: 1px solid var(--line); border-radius: 18px; }
+  .plan.main { border-color: #3f8f95; background: linear-gradient(180deg, #0f1a1b, #0e0e0e 55%); }
+  .plan h3 { margin: 0 0 8px; font-size: 1.25rem; }
+  .plan .about { margin: 0; color: var(--muted); line-height: 1.5; }
+  .plan .amount { margin: 24px 0; padding-bottom: 24px; border-bottom: 1px solid var(--line); font-size: 2.6rem; font-weight: 600; letter-spacing: -.02em; }
+  .plan .amount span { margin-left: 8px; font-size: .9rem; font-weight: 400; letter-spacing: 0; color: var(--muted); }
+  .plan ul { list-style: none; margin: 0 0 32px; padding: 0; }
+  .plan li { position: relative; padding: 6px 0 6px 26px; }
+  .plan li::before { content: ""; position: absolute; left: 4px; top: 11px; width: 5px; height: 10px; border: solid #5ce1e6; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+  .plan .buy { margin-top: auto; padding: 14px; text-align: center; text-decoration: none; font-weight: 600; color: var(--ink); border: 1px solid #444; border-radius: 10px; transition: background-color .2s, border-color .2s; }
+  .plan .buy:hover { border-color: #fff; }
+  .plan.main .buy { color: #000; background: var(--ink); border-color: var(--ink); }
+  .plan.main .buy:hover { background: #9fdfe3; border-color: #9fdfe3; }
+  .plan .buy:focus-visible { outline: 2px solid #9fdfe3; outline-offset: 3px; }
+  .connect .safe { margin: 20px 0 0; font-size: .85rem; color: var(--muted); }
+  .soon { display: grid; justify-items: center; gap: 12px; padding: 30px 0 24px; text-align: center; }
+  .soon p { margin: 0; font-size: 1.1rem; font-weight: 600; }
+  .soon svg { width: 110px; height: auto; overflow: visible; }
+  .soon .gem { fill: #d9ccf7; stroke: #a78bfa; stroke-width: 3; stroke-linejoin: round; }
+  .soon .cut { fill: none; stroke: #a78bfa; stroke-width: 2; }
+  .soon .eyes { fill: #111; transform-box: fill-box; transform-origin: center; animation: soon-blink 3.2s infinite; }
+  .soon .smile { fill: none; stroke: #111; stroke-width: 3.5; stroke-linecap: round; }
+  .soon .buddy { animation: soon-hop 1.8s ease-in-out infinite; }
+  .soon .spark { fill: #9fdfe3; transform-box: fill-box; transform-origin: center; animation: soon-twinkle 1.6s ease-in-out infinite; }
+  .soon .late { animation-delay: .8s; }
+  @keyframes soon-hop { 0%, 100% { transform: translateY(0) rotate(0); } 30% { transform: translateY(-9px) rotate(-4deg); } 60% { transform: translateY(0) rotate(4deg); } }
+  @keyframes soon-blink { 0%, 90%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
+  @keyframes soon-twinkle { 0%, 100% { transform: scale(.4); opacity: .3; } 50% { transform: scale(1); opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .soon * { animation: none !important; } }
 </style>
 </head>
 <body>
@@ -385,6 +422,22 @@
   </section>
   <section id="ca-final">
     <h2>CA Final</h2>
+<details class="group"><summary><span class="ptitle">Prime Content <span class="vip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12l4 6-10 12L2 9zM2 9h20M11 3 8 9l4 12 4-12-3-6"/></svg>PREMIUM</span></span></summary>
+      <!-- add your premium resources here -->
+      <div class="soon">
+        <svg viewBox="0 0 120 110" aria-hidden="true">
+          <g class="buddy">
+            <path class="gem" d="M32 22h56l22 28-50 56L10 50z"/>
+            <path class="cut" d="M10 50h100M46 22 36 50M74 22l10 28"/>
+            <g class="eyes"><circle cx="47" cy="62" r="4.5"/><circle cx="73" cy="62" r="4.5"/></g>
+            <path class="smile" d="M50 73q10 10 20 0"/>
+          </g>
+          <path class="spark" d="M14 8l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/>
+          <path class="spark late" d="M106 4l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>
+        </svg>
+        <p>Prime Content is coming soon. Stay tuned!</p>
+      </div>
+</details>
     <details class="group"><summary>PYQs</summary>
       <h4>Question papers</h4>
       <details class="session"><summary>November 2026</summary><ul>
@@ -652,16 +705,598 @@
 
   <section id="ca-inter">
     <h2>CA Intermediate</h2>
-    <p class="empty">Study material will be added soon.</p>
+<details class="group"><summary><span class="ptitle">Prime Content <span class="vip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12l4 6-10 12L2 9zM2 9h20M11 3 8 9l4 12 4-12-3-6"/></svg>PREMIUM</span></span></summary>
+      <!-- add your premium resources here -->
+      <div class="soon">
+        <svg viewBox="0 0 120 110" aria-hidden="true">
+          <g class="buddy">
+            <path class="gem" d="M32 22h56l22 28-50 56L10 50z"/>
+            <path class="cut" d="M10 50h100M46 22 36 50M74 22l10 28"/>
+            <g class="eyes"><circle cx="47" cy="62" r="4.5"/><circle cx="73" cy="62" r="4.5"/></g>
+            <path class="smile" d="M50 73q10 10 20 0"/>
+          </g>
+          <path class="spark" d="M14 8l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/>
+          <path class="spark late" d="M106 4l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>
+        </svg>
+        <p>Prime Content is coming soon. Stay tuned!</p>
+      </div>
+</details>
+<details class="group"><summary>PYQs</summary>
+<details class="session"><summary>September 2026</summary><ul>
+<li><a href="https://resource.cdn.icai.org/94131bos-aps4903-int-sep2026-p1.pdf" target="_blank" rel="noopener">Paper 1: Advanced Accounting</a></li>
+<li><a href="https://resource.cdn.icai.org/94157bos-aps4903-int-sep2026-p2.pdf" target="_blank" rel="noopener">Paper 2: Corporate and Other Laws</a></li>
+<li><a href="https://resource.cdn.icai.org/94185bos-aps4903-int-sep2026-p3.pdf" target="_blank" rel="noopener">Paper 3: Taxation</a></li>
+<li><a href="https://resource.cdn.icai.org/94186bos-aps4903-int-sep2026-p4.pdf" target="_blank" rel="noopener">Paper 4: Cost and Management Accounting</a></li>
+<li><a href="https://resource.cdn.icai.org/94207bos-aps4903-int-sep2026-p5.pdf" target="_blank" rel="noopener">Paper 5: Auditing and Ethics</a></li>
+<li><a href="https://resource.cdn.icai.org/94309bos-aps4903-int-sep2026-p6.pdf" target="_blank" rel="noopener">Paper 6: Financial Management and Strategic Management</a></li>
+</ul></details>
+<details class="session"><summary>May 2026</summary><ul>
+<li><a href="https://resource.cdn.icai.org/92099bos-aps4903-int-may2026-p1.pdf" target="_blank" rel="noopener">Paper 1: Advanced Accounting</a></li>
+<li><a href="https://resource.cdn.icai.org/92143bos-aps4903-int-may2026-p2.pdf" target="_blank" rel="noopener">Paper 2: Corporate and Other Laws</a></li>
+<li><a href="https://resource.cdn.icai.org/92144bos-aps4903-int-may2026-p3.pdf" target="_blank" rel="noopener">Paper 3: Taxation</a></li>
+<li><a href="https://resource.cdn.icai.org/92190bos-aps4903-int-may2026-p4.pdf" target="_blank" rel="noopener">Paper 4: Cost and Management Accounting</a></li>
+<li><a href="https://resource.cdn.icai.org/92223bos-aps4903-int-may2026-p5.pdf" target="_blank" rel="noopener">Paper 5: Auditing and Ethics</a></li>
+<li><a href="https://resource.cdn.icai.org/92261bos-aps4903-int-may2026-p6.pdf" target="_blank" rel="noopener">Paper 6: Financial Management and Strategic Management</a></li>
+</ul></details>
+<details class="session"><summary>January 2026</summary><ul>
+<li><a href="https://resource.cdn.icai.org/90276bos-aps3856-int-jan2026-p1.pdf" target="_blank" rel="noopener">Paper 1: Advanced Accounting</a></li>
+<li><a href="https://resource.cdn.icai.org/90277bos-aps3856-int-jan2026-p2.pdf" target="_blank" rel="noopener">Paper 2: Corporate and Other Laws</a></li>
+<li><a href="https://resource.cdn.icai.org/90292bos-aps3856-int-jan2026-p3.pdf" target="_blank" rel="noopener">Paper 3: Taxation</a></li>
+<li><a href="https://resource.cdn.icai.org/90301bos-aps3856-int-jan2026-p4.pdf" target="_blank" rel="noopener">Paper 4: Cost and Management Accounting</a></li>
+<li><a href="https://resource.cdn.icai.org/90667bos-aps3856-int-jan2026-p5.pdf" target="_blank" rel="noopener">Paper 5: Auditing and Ethics</a></li>
+<li><a href="https://resource.cdn.icai.org/90369bos-aps3856-int-jan2026-p6.pdf" target="_blank" rel="noopener">Paper 6: Financial Management and Strategic Management</a></li>
+</ul></details>
+<details class="session"><summary>September 2025</summary><ul>
+<li><a href="https://resource.cdn.icai.org/88187bos-aps2271-int-p1-sep2025.pdf" target="_blank" rel="noopener">Paper 1: Advanced Accounting</a></li>
+<li><a href="https://resource.cdn.icai.org/88188bos-aps2271-int-p2-sep2025.pdf" target="_blank" rel="noopener">Paper 2: Corporate and Other Laws</a></li>
+<li><a href="https://resource.cdn.icai.org/88227bos-aps2271-int-p3-sep2025.pdf" target="_blank" rel="noopener">Paper 3: Taxation</a></li>
+<li><a href="https://resource.cdn.icai.org/88318bos-aps2271-int-p4-sep2025.pdf" target="_blank" rel="noopener">Paper 4: Cost and Management Accounting</a></li>
+<li><a href="https://resource.cdn.icai.org/88273bos-aps2271-int-p5-sep2025.pdf" target="_blank" rel="noopener">Paper 5: Auditing and Ethics</a></li>
+<li><a href="https://resource.cdn.icai.org/88294bos160925.pdf" target="_blank" rel="noopener">Paper 6: Financial Management and Strategic Management</a></li>
+</ul></details>
+<details class="session"><summary>May 2025</summary><ul>
+<li><a href="https://resource.cdn.icai.org/85767bos-aps471-int-p1.pdf" target="_blank" rel="noopener">Paper 1: Advanced Accounting</a></li>
+<li><a href="https://resource.cdn.icai.org/85778bos-aps471-int-p2.pdf" target="_blank" rel="noopener">Paper 2: Corporate and Other Laws</a></li>
+<li><a href="https://resource.cdn.icai.org/85835bos-aps471-int-p3.pdf" target="_blank" rel="noopener">Paper 3: Taxation</a></li>
+<li><a href="https://resource.cdn.icai.org/86049bos-aps471-int-p4.pdf" target="_blank" rel="noopener">Paper 4: Cost and Management Accounting</a></li>
+<li><a href="https://resource.cdn.icai.org/86050bos-aps471-int-p5.pdf" target="_blank" rel="noopener">Paper 5: Auditing and Ethics</a></li>
+<li><a href="https://resource.cdn.icai.org/86051bos-aps471-int-p6.pdf" target="_blank" rel="noopener">Paper 6: Financial Management and Strategic Management</a></li>
+</ul></details>
+<details class="session"><summary>January 2025</summary><ul>
+<li><a href="https://resource.cdn.icai.org/84035bos67735.pdf" target="_blank" rel="noopener">Paper 1: Advanced Accounting</a></li>
+<li><a href="https://resource.cdn.icai.org/84075bos67789.pdf" target="_blank" rel="noopener">Paper 2: Corporate and Other Laws</a></li>
+<li><a href="https://resource.cdn.icai.org/84221bos67894-p3.pdf" target="_blank" rel="noopener">Paper 3: Taxation</a></li>
+<li><a href="https://resource.cdn.icai.org/84222bos67894-p4.pdf" target="_blank" rel="noopener">Paper 4: Cost and Management Accounting</a></li>
+<li><a href="https://resource.cdn.icai.org/84223bos67894-p5.pdf" target="_blank" rel="noopener">Paper 5: Auditing and Ethics</a></li>
+<li><a href="https://resource.cdn.icai.org/84224bos67894-p6.pdf" target="_blank" rel="noopener">Paper 6: Financial Management and Strategic Management</a></li>
+</ul></details>
+<details class="session"><summary>September 2024</summary><ul>
+<li><a href="https://resource.cdn.icai.org/82175bos66213.pdf" target="_blank" rel="noopener">Paper 1: Advanced Accounting</a></li>
+<li><a href="https://resource.cdn.icai.org/82193bos66232.pdf" target="_blank" rel="noopener">Paper 2: Corporate and Other Laws</a></li>
+<li><a href="https://resource.cdn.icai.org/82205bos66245.pdf" target="_blank" rel="noopener">Paper 3: Taxation</a></li>
+<li><a href="https://resource.cdn.icai.org/82219bos66270.pdf" target="_blank" rel="noopener">Paper 4: Cost and Management Accounting</a></li>
+<li><a href="https://resource.cdn.icai.org/82232bos66294.pdf" target="_blank" rel="noopener">Paper 5: Auditing and Ethics</a></li>
+<li><a href="https://resource.cdn.icai.org/82246bos66313.pdf" target="_blank" rel="noopener">Paper 6: Financial Management and Strategic Management</a></li>
+</ul></details>
+<details class="session"><summary>May 2024</summary><ul>
+<li><a href="https://resource.cdn.icai.org/80139bos64251.pdf" target="_blank" rel="noopener">Paper 1: Advanced Accounting</a></li>
+<li><a href="https://resource.cdn.icai.org/80143bos64255.pdf" target="_blank" rel="noopener">Paper 2: Corporate and Other Laws</a></li>
+<li><a href="https://resource.cdn.icai.org/80214bos64362.pdf" target="_blank" rel="noopener">Paper 3: Taxation</a></li>
+<li><a href="https://resource.cdn.icai.org/80257bos64413.pdf" target="_blank" rel="noopener">Paper 4: Cost and Management Accounting</a></li>
+<li><a href="https://resource.cdn.icai.org/80289bos64445.pdf" target="_blank" rel="noopener">Paper 5: Auditing and Ethics</a></li>
+<li><a href="https://resource.cdn.icai.org/80550bos64734.pdf" target="_blank" rel="noopener">Paper 6: Financial Management and Strategic Management</a></li>
+</ul></details>
+</details>
+<details class="group"><summary>RTPs</summary>
+<details class="session"><summary>January 2027</summary><ul>
+<li><a href="https://resource.cdn.icai.org/94896bos-aps6603-jan2027-p1.pdf" target="_blank" rel="noopener">Paper 1: Advanced Accounting</a></li>
+<li><a href="https://resource.cdn.icai.org/94897bos-aps6603-jan2027-p2.pdf" target="_blank" rel="noopener">Paper 2: Corporate and Other Laws</a></li>
+<li><a href="https://resource.cdn.icai.org/94898bos-aps6603-jan2027-p3.pdf" target="_blank" rel="noopener">Paper 3: Taxation</a></li>
+<li><a href="https://resource.cdn.icai.org/94899bos-aps6603-jan2027-p4.pdf" target="_blank" rel="noopener">Paper 4: Cost and Management Accounting</a></li>
+<li><a href="https://resource.cdn.icai.org/94900bos-aps6603-jan2027-p5.pdf" target="_blank" rel="noopener">Paper 5: Auditing and Ethics</a></li>
+<li><a href="https://resource.cdn.icai.org/94901bos-aps6603-jan2027-p6.pdf" target="_blank" rel="noopener">Paper 6: Financial Management and Strategic Management</a></li>
+<li><a href="https://resource.cdn.icai.org/95131bos-aps6603-p5-corrigendum.pdf" target="_blank" rel="noopener">Paper 5 corrigendum</a></li>
+<li><a href="https://resource.cdn.icai.org/95019bos-aps6603-jan2027-g1.pdf" target="_blank" rel="noopener">Group I (all papers)</a></li>
+<li><a href="https://resource.cdn.icai.org/95020bos-aps6603-jan2027-g2.pdf" target="_blank" rel="noopener">Group II (all papers)</a></li>
+</ul></details>
+<details class="session"><summary>September 2026</summary><ul>
+<li><a href="https://resource.cdn.icai.org/92943rtp-int-sep2026-1.pdf" target="_blank" rel="noopener">Paper 1: Advanced Accounting</a></li>
+<li><a href="https://resource.cdn.icai.org/92944rtp-int-sep2026-2.pdf" target="_blank" rel="noopener">Paper 2: Corporate and Other Laws</a></li>
+<li><a href="https://resource.cdn.icai.org/93078rtp-int-sep2026-3.pdf" target="_blank" rel="noopener">Paper 3: Taxation</a></li>
+<li><a href="https://resource.cdn.icai.org/92945rtp-int-sep2026-4.pdf" target="_blank" rel="noopener">Paper 4: Cost and Management Accounting</a></li>
+<li><a href="https://resource.cdn.icai.org/92946rtp-int-sep2026-5.pdf" target="_blank" rel="noopener">Paper 5: Auditing and Ethics</a></li>
+<li><a href="https://resource.cdn.icai.org/93044rtp-int-sep2026-6.pdf" target="_blank" rel="noopener">Paper 6: Financial Management and Strategic Management</a></li>
+<li><a href="https://resource.cdn.icai.org/93084rtp-int-sep2026-g1.pdf" target="_blank" rel="noopener">Group I (all papers)</a></li>
+<li><a href="https://resource.cdn.icai.org/93085rtp-int-sep2026-g2.pdf" target="_blank" rel="noopener">Group II (all papers)</a></li>
+</ul></details>
+<details class="session"><summary>May 2026</summary><ul>
+<li><a href="https://resource.cdn.icai.org/91018bos-aps4256-int-may2026-p1.pdf" target="_blank" rel="noopener">Paper 1: Advanced Accounting</a></li>
+<li><a href="https://resource.cdn.icai.org/91024bos-aps4256-int-may2026-p2.pdf" target="_blank" rel="noopener">Paper 2: Corporate and Other Laws</a></li>
+<li><a href="https://resource.cdn.icai.org/91019bos-aps4256-int-may2026-p3.pdf" target="_blank" rel="noopener">Paper 3: Taxation</a></li>
+<li><a href="https://resource.cdn.icai.org/91025bos-aps4256-int-may2026-p4.pdf" target="_blank" rel="noopener">Paper 4: Cost and Management Accounting</a></li>
+<li><a href="https://resource.cdn.icai.org/91021bos-aps4256-int-may2026-p5.pdf" target="_blank" rel="noopener">Paper 5: Auditing and Ethics</a></li>
+<li><a href="https://resource.cdn.icai.org/91022bos-aps4256-int-may2026-p6.pdf" target="_blank" rel="noopener">Paper 6: Financial Management and Strategic Management</a></li>
+<li><a href="https://resource.cdn.icai.org/91054bos-aps4256-int-may2026-g1.pdf" target="_blank" rel="noopener">Group I (all papers)</a></li>
+<li><a href="https://resource.cdn.icai.org/91055bos-aps4256-int-may2026-g2.pdf" target="_blank" rel="noopener">Group II (all papers)</a></li>
+</ul></details>
+<details class="session"><summary>January 2026</summary><ul>
+<li><a href="https://resource.cdn.icai.org/88953bos-aps2810-p1.pdf" target="_blank" rel="noopener">Paper 1: Advanced Accounting</a></li>
+<li><a href="https://resource.cdn.icai.org/88954bos-aps2810-p2.pdf" target="_blank" rel="noopener">Paper 2: Corporate and Other Laws</a></li>
+<li><a href="https://resource.cdn.icai.org/88955bos-aps2810-p3.pdf" target="_blank" rel="noopener">Paper 3: Taxation</a></li>
+<li><a href="https://resource.cdn.icai.org/88956bos-aps2810-p4.pdf" target="_blank" rel="noopener">Paper 4: Cost and Management Accounting</a></li>
+<li><a href="https://resource.cdn.icai.org/88957bos-aps2810-p5.pdf" target="_blank" rel="noopener">Paper 5: Auditing and Ethics</a></li>
+<li><a href="https://resource.cdn.icai.org/88958bos-aps2810-p6.pdf" target="_blank" rel="noopener">Paper 6: Financial Management and Strategic Management</a></li>
+<li><a href="https://resource.cdn.icai.org/89158rtp-int-g-I-jan2026.pdf" target="_blank" rel="noopener">Group I (all papers)</a></li>
+<li><a href="https://resource.cdn.icai.org/89159rtp-int-g-II-jan2026.pdf" target="_blank" rel="noopener">Group II (all papers)</a></li>
+</ul></details>
+<details class="session"><summary>September 2025</summary><ul>
+<li><a href="https://resource.cdn.icai.org/86537rtp-int-g1-sep2025-1.pdf" target="_blank" rel="noopener">Paper 1: Advanced Accounting</a></li>
+<li><a href="https://resource.cdn.icai.org/86538rtp-int-g1-sep2025-2.pdf" target="_blank" rel="noopener">Paper 2: Corporate and Other Laws</a></li>
+<li><a href="https://resource.cdn.icai.org/86539rtp-int-g1-sep2025-3.pdf" target="_blank" rel="noopener">Paper 3: Taxation</a></li>
+<li><a href="https://resource.cdn.icai.org/86540rtp-int-g2-sep2025-4.pdf" target="_blank" rel="noopener">Paper 4: Cost and Management Accounting</a></li>
+<li><a href="https://resource.cdn.icai.org/86541rtp-int-g2-sep2025-5.pdf" target="_blank" rel="noopener">Paper 5: Auditing and Ethics</a></li>
+<li><a href="https://resource.cdn.icai.org/86542rtp-int-g2-sep2025-6.pdf" target="_blank" rel="noopener">Paper 6: Financial Management and Strategic Management</a></li>
+<li><a href="https://resource.cdn.icai.org/87549bos-aps1987-corrigendum-int-rtp-sep2025.pdf" target="_blank" rel="noopener">Corrigendum</a></li>
+<li><a href="https://resource.cdn.icai.org/86700rtp-int-g-I-sep2025.pdf" target="_blank" rel="noopener">Group I (all papers)</a></li>
+<li><a href="https://resource.cdn.icai.org/86701rtp-int-g-II-sep2025.pdf" target="_blank" rel="noopener">Group II (all papers)</a></li>
+</ul></details>
+<details class="session"><summary>May 2025</summary><ul>
+<li><a href="https://resource.cdn.icai.org/84688bos-paper1.pdf" target="_blank" rel="noopener">Paper 1: Advanced Accounting</a></li>
+<li><a href="https://resource.cdn.icai.org/84689bos-paper2.pdf" target="_blank" rel="noopener">Paper 2: Corporate and Other Laws</a></li>
+<li><a href="https://resource.cdn.icai.org/84932bos-P3-aps51.pdf" target="_blank" rel="noopener">Paper 3: Taxation</a></li>
+<li><a href="https://resource.cdn.icai.org/84740bos68254-p4.pdf" target="_blank" rel="noopener">Paper 4: Cost and Management Accounting</a></li>
+<li><a href="https://resource.cdn.icai.org/84741bos68254ch5.pdf" target="_blank" rel="noopener">Paper 5: Auditing and Ethics</a></li>
+<li><a href="https://resource.cdn.icai.org/84742bos68254ch6.pdf" target="_blank" rel="noopener">Paper 6: Financial Management and Strategic Management</a></li>
+<li><a href="https://resource.cdn.icai.org/84934bos-Corrigendum-aps51.pdf" target="_blank" rel="noopener">Paper 3A corrigendum</a></li>
+<li><a href="https://resource.cdn.icai.org/85306bos-aps179-Corrigendum-3b.pdf" target="_blank" rel="noopener">Paper 3B corrigendum</a></li>
+<li><a href="https://resource.cdn.icai.org/84933bos-g1-rtp-aps51.pdf" target="_blank" rel="noopener">Group I (all papers)</a></li>
+<li><a href="https://resource.cdn.icai.org/84868bos68340-2.pdf" target="_blank" rel="noopener">Group II (all papers)</a></li>
+</ul></details>
+<details class="session"><summary>January 2025</summary><ul>
+<li><a href="https://resource.cdn.icai.org/82829bos66905-p1.pdf" target="_blank" rel="noopener">Paper 1: Advanced Accounting</a></li>
+<li><a href="https://resource.cdn.icai.org/82830bos66905-p2.pdf" target="_blank" rel="noopener">Paper 2: Corporate and Other Laws</a></li>
+<li><a href="https://resource.cdn.icai.org/82831bos66905-p3.pdf" target="_blank" rel="noopener">Paper 3: Taxation</a></li>
+<li><a href="https://resource.cdn.icai.org/82832bos66905-p4.pdf" target="_blank" rel="noopener">Paper 4: Cost and Management Accounting</a></li>
+<li><a href="https://resource.cdn.icai.org/82833bos66905-p5.pdf" target="_blank" rel="noopener">Paper 5: Auditing and Ethics</a></li>
+<li><a href="https://resource.cdn.icai.org/82834bos66905-p6.pdf" target="_blank" rel="noopener">Paper 6: Financial Management and Strategic Management</a></li>
+<li><a href="https://resource.cdn.icai.org/82905bos67007-gp1.pdf" target="_blank" rel="noopener">Group I (all papers)</a></li>
+<li><a href="https://resource.cdn.icai.org/82906bos67007-gp2.pdf" target="_blank" rel="noopener">Group II (all papers)</a></li>
+</ul></details>
+<details class="session"><summary>September 2024</summary><ul>
+<li><a href="https://resource.cdn.icai.org/81125bos65334-p1.pdf" target="_blank" rel="noopener">Paper 1: Advanced Accounting</a></li>
+<li><a href="https://resource.cdn.icai.org/81126bos65334-p2.pdf" target="_blank" rel="noopener">Paper 2: Corporate and Other Laws</a></li>
+<li><a href="https://resource.cdn.icai.org/81127bos65334-p3.pdf" target="_blank" rel="noopener">Paper 3: Taxation</a></li>
+<li><a href="https://resource.cdn.icai.org/81159bos65352-p4.pdf" target="_blank" rel="noopener">Paper 4: Cost and Management Accounting</a></li>
+<li><a href="https://resource.cdn.icai.org/81160bos65352-p5.pdf" target="_blank" rel="noopener">Paper 5: Auditing and Ethics</a></li>
+<li><a href="https://resource.cdn.icai.org/81161bos65352-p6.pdf" target="_blank" rel="noopener">Paper 6: Financial Management and Strategic Management</a></li>
+<li><a href="https://resource.cdn.icai.org/81215bos65423-gp1.pdf" target="_blank" rel="noopener">Group I (all papers)</a></li>
+<li><a href="https://resource.cdn.icai.org/81216bos65423-gp2.pdf" target="_blank" rel="noopener">Group II (all papers)</a></li>
+</ul></details>
+<details class="session"><summary>May 2024</summary><ul>
+<li><a href="https://resource.cdn.icai.org/78913bos63148.pdf" target="_blank" rel="noopener">Paper 1: Advanced Accounting</a></li>
+<li><a href="https://resource.cdn.icai.org/78727bos63016-p2.pdf" target="_blank" rel="noopener">Paper 2: Corporate and Other Laws</a></li>
+<li><a href="https://resource.cdn.icai.org/78728bos63016-p3.pdf" target="_blank" rel="noopener">Paper 3: Taxation</a></li>
+<li><a href="https://resource.cdn.icai.org/78733bos63031-p4.pdf" target="_blank" rel="noopener">Paper 4: Cost and Management Accounting</a></li>
+<li><a href="https://resource.cdn.icai.org/78734bos63031-p5.pdf" target="_blank" rel="noopener">Paper 5: Auditing and Ethics</a></li>
+<li><a href="https://resource.cdn.icai.org/78735bos63031-p6.pdf" target="_blank" rel="noopener">Paper 6: Financial Management and Strategic Management</a></li>
+<li><a href="https://resource.cdn.icai.org/79139bos63313.pdf" target="_blank" rel="noopener">Paper 3 corrigendum</a></li>
+<li><a href="https://resource.cdn.icai.org/79033bos63228-1.pdf" target="_blank" rel="noopener">Group I (all papers)</a></li>
+<li><a href="https://resource.cdn.icai.org/79034bos63228-2.pdf" target="_blank" rel="noopener">Group II (all papers)</a></li>
+</ul></details>
+</details>
+<details class="group"><summary>MTPs</summary>
+<details class="session"><summary>January 2027, Series I</summary><ul>
+<li>Paper 1: Advanced Accounting<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/Zeroinfy_CA_Inter_Jan_2027_MTP_Series_1_Advanced_Accounting_Question.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/Zeroinfy_CA_Inter_Jan_2027_MTP_Series_1_Advanced_Accounting_Answer.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 2: Corporate and Other Laws<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/Zeroinfy_CA_Inter_Jan_2027_MTP_Series_1_Corporate_and_Other_Laws_Question.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/Zeroinfy_CA_Inter_Jan_2027_MTP_Series_1_Corporate_and_Other_Laws_Answers.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 3: Taxation<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/Zeroinfy_CA_Inter_Jan_2027_MTP_Series_1_Taxation_Question.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/Zeroinfy_CA_Inter_Jan_2027_MTP_Series_1_Taxation_Answers.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 4: Cost and Management Accounting<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/Zeroinfy_CA_Inter_Jan_2027_MTP_Series_1_Cost_and_Management_Accounting_Question.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/Zeroinfy_CA_Inter_Jan_2027_MTP_Series_1_Cost_and_Management_Accounting_Answers.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 5: Auditing and Ethics<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/Zeroinfy_CA_Inter_Jan_2027_MTP_Series_1_Auditing_and_Ethics_Question.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/Zeroinfy_CA_Inter_Jan_2027_MTP_Series_1_Auditing_and_Ethics_Answers.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 6: Financial Management and Strategic Management<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/Zeroinfy_CA_Inter_Jan_2027_MTP_Series_1_FM_SM_Question.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/Zeroinfy_CA_Inter_Jan_2027_MTP_Series_1_FM_SM_Answers.pdf" target="_blank" rel="noopener">Answers</a></li>
+</ul></details>
+<details class="session"><summary>January 2027, Series II</summary><ul>
+<li>Paper 1: Advanced Accounting<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/Zeroinfy_CA_Inter_Jan_2027_MTP_Series_2_Advanced_Accounting_Question.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/Zeroinfy_CA_Inter_Jan_2027_MTP_Series_2_Advanced_Accounting_Suggested_Answers.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 2: Corporate and Other Laws<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/Zeroinfy_CA_Inter_Jan_2027_MTP_Series_2_Corporate_and_Other_Laws_Question.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/Zeroinfy_CA_Inter_Jan_2027_MTP_Series_2_Corporate_and_Other_Laws_Suggested_Answers.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 3: Taxation<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/Zeroinfy_CA_Inter_Jan_2027_MTP_Series_2_Taxation_Question.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/Zeroinfy_CA_Inter_Jan_2027_MTP_Series_2_Taxation_Suggested_Answer.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 4: Cost and Management Accounting<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/Zeroinfy_CA_Inter_Jan_2027_MTP_Series_2_Cost_and_Management_Accounting_Question.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/Zeroinfy_CA_Inter_Jan_2027_MTP_Series_2_Cost_and_Management_Accounting_Suggested_Answers.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 5: Auditing and Ethics<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/Zeroinfy_CA_Inter_Jan_2027_MTP_Series_2_Auditing_and_Ethics_Question.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/Zeroinfy_CA_Inter_Jan_2027_MTP_Series_2_Auditing_and_Ethics_Suggested_Answers.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 6: Financial Management and Strategic Management<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/Zeroinfy_Jan_2027_MTP_Series_2_Inter_FM_SM_Question.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/Zeroinfy_Jan_2027_MTP_Series_2_Inter_FM_SM_Suggested_Answers.pdf" target="_blank" rel="noopener">Answers</a></li>
+</ul></details>
+<details class="session"><summary>September 2026, Series I</summary><ul>
+<li>Paper 1: Advanced Accounting<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/1._Adv_Acc_Question_-_Cleaned.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/2._Adv_Acc_Answers_-_Cleaned.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 2: Corporate and Other Laws<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/3._Law_QP_-_Cleaned.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/4._Law_Answers_-_Cleaned.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 3: Taxation<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/5._Tax_QP_-_Cleaned.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/6._Tax_Answers_-_Cleaned.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 4: Cost and Management Accounting<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/7._Costing_Question_-_Cleaned.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/8._Costing_Answers_-_Cleaned.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 5: Auditing and Ethics<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/9._Auditing_Question_-_Cleaned.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/10._Audit_Answer_-_Cleaned.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 6: Financial Management and Strategic Management<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/11._FM_SM_Ques_-_Cleaned.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/12._FM_SM_Answer_-_Cleaned.pdf" target="_blank" rel="noopener">Answers</a></li>
+</ul></details>
+<details class="session"><summary>September 2026, Series II</summary><ul>
+<li>Paper 1: Advanced Accounting<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/1._Adv_Acc_QP_MTP_Sept26_S2_cropped.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/2._Adv_Acc_Answers_MTP_Sept26_S2_cropped.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 2: Corporate and Other Laws<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/3._Law_QP_MTP_Sept26_S2_cropped.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/4._Law_Answers_MTP_Sept26_S2_cropped.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 3: Taxation<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/5._Taxation_QP_MTP_Sept26_S2_cropped.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/6._Taxation_Answers_MTP_Sept26_S2_cropped.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 4: Cost and Management Accounting<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/7._Costing_QP_MTP_Sept26_S2_cropped.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/8._Costing_Answers_MTP_Sept26_S2_cropped.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 5: Auditing and Ethics<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/9._Auditing_QP_MTP_Sept26_S2_cropped.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/10._Auditing_Answers_MTP_Sept26_S2_cropped.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 6: Financial Management and Strategic Management<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/11._FM_SM_QP_MTP_Sept26_S2_cropped.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/12._FM_SM_Answers_MTP_Sept26_S2_cropped.pdf" target="_blank" rel="noopener">Answers</a></li>
+</ul></details>
+<details class="session"><summary>May 2026, Series I</summary><ul>
+<li>Paper 1: Advanced Accounting<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/MTP_MAY_2026_Sr_1_Acc_Q.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/MTP_MAY_2026_Sr_1_Acc_Ans.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 2: Corporate and Other Laws<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/MTP_MAY_2026_Sr_1_Law_Q.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/MTP_MAY_2026_Sr_1_Law_Ans.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 3: Taxation<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/MTP_MAY_2026_Sr_1_Tax_Q.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/MTP_MAY_2026_Sr_1_Tax_Ans.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 4: Cost and Management Accounting<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/MTP_MAY_2026_Sr_1_Cost_Q.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/MTP_MAY_2026_Sr_1_Cost_Ans.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 5: Auditing and Ethics<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/MTP_MAY_2026_Sr_1_Audit_Q.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/MTP_MAY_2026_Sr_1_Audit_Ans.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 6: Financial Management and Strategic Management<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/MTP_MAY_2026_Sr_1_FM_Q.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/MTP_MAY_2026_Sr_1_FM_Ans.pdf" target="_blank" rel="noopener">Answers</a></li>
+</ul></details>
+<details class="session"><summary>May 2026, Series II</summary><ul>
+<li>Paper 1: Advanced Accounting<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/MTP_MAY_2026_Sr_2_Acc_Q.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/MTP_MAY_2026_Sr_2_Acc_Ans.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 2: Corporate and Other Laws<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/MTP_MAY_2026_Sr_2_Law_Q.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/MTP_MAY_2026_Sr_2_Law_Ans.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 3: Taxation<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/MTP_MAY_2026_Sr_2_Tax_Q.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/MTP_MAY_2026_Sr_2_Tax_Ans.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 4: Cost and Management Accounting<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/MTP_MAY_2026_Sr_2_Cost_Q.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/MTP_MAY_2026_Sr_2_Cost_Ans.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 5: Auditing and Ethics<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/MTP_MAY_2026_Sr_2_Audit_Q.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/MTP_MAY_2026_Sr_2_Audit_Ans.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 6: Financial Management and Strategic Management<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/MTP_MAY_2026_Sr_2_FM_Q.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/MTP_MAY_2026_Sr_2_FM_Ans.pdf" target="_blank" rel="noopener">Answers</a></li>
+</ul></details>
+<details class="session"><summary>January 2026, Series I</summary><ul>
+<li>Paper 1: Advanced Accounting<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/Acc-Question-Paper_MTP_Jan_26_S1.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/Acc-Ans_MTP_Jan_26_S1.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 2: Corporate and Other Laws<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/Law-Question-Paper_MTP_Jan_26_S1.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/Law-Ans_MTP_Jan_26_S1.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 3: Taxation<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/Tax-Question-Paper_MTP_Jan_26_S1.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/Tax-Ans_MTP_Jan_26_S1.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 4: Cost and Management Accounting<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/cost-Question-Paper_MTP_Jan_26_S1.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/Cost-ans_MTP_Jan_26_S1.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 5: Auditing and Ethics<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/audit-Question-Paper_MTP_Jan_26_S1.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/Audit-Ans_MTP_Jan_26_S1.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 6: Financial Management and Strategic Management<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/FM-Q-1_MTP_Jan_26_S1.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/FM-Ans_MTP_Jan_26_S1.pdf" target="_blank" rel="noopener">Answers</a></li>
+</ul></details>
+<details class="session"><summary>January 2026, Series II</summary><ul>
+<li>Paper 1: Advanced Accounting<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/ADV-ACC-Q_MTP_Jan_26_S2.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/ADV-ACC-A_MTP_Jan_26_S2.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 2: Corporate and Other Laws<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/LAW-Q_MTP_Jan_26_S2.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/Law-A_MTP_Jan_26_S2.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 3: Taxation<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/TAX-Q_MTP_Jan_26_S2.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/TAX-A_MTP_Jan_26_S2.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 4: Cost and Management Accounting<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/Cost-Q_MTP_Jan_26_S2.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/Cost-A_MTP_Jan_26_S2.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 5: Auditing and Ethics<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/Audit-Q-MTP_Jan_26_S2.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/Audit-A-_MTP_Jan_26_S2.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 6: Financial Management and Strategic Management<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/FM-Q_MTP_Jan_26_S2.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/FM-A_MTP_Jan_26_S2.pdf" target="_blank" rel="noopener">Answers</a></li>
+</ul></details>
+<details class="session"><summary>September 2025, Series I</summary><ul>
+<li>Paper 1: Advanced Accounting<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/1-acc_Sept_25_S1.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/1-acc-ans_Sept_25_S1.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 2: Corporate and Other Laws<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/2-law_Sept_25_S1.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/2-law-ans-Sept_25_S1.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 3: Taxation<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/3-tax-Sept_25_S1.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/3-tax-ans-Sept_25_S1.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 4: Cost and Management Accounting<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/4-CMA-Sept_25_S1.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/4-CMA-ans-Sept_25_S1.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 5: Auditing and Ethics<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/5-Audit-Sept_25_S1.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/5-audit-ans_Sept_25_S1.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 6: Financial Management and Strategic Management<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/6-FM-1_Sept_25_S1.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/6-FM-ans-Sept_25_S1.pdf" target="_blank" rel="noopener">Answers</a></li>
+</ul></details>
+<details class="session"><summary>September 2025, Series II</summary><ul>
+<li>Paper 1: Advanced Accounting<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/acc_Sept_25_S2.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/acc-ans_Sept_25_S2.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 2: Corporate and Other Laws<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/law_Sept_25_S2.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/2-law-ans_Sept_25_S2.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 3: Taxation<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/3-tax_Sept_25_S2.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/3-tax-ans_Sept_25_S2.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 4: Cost and Management Accounting<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/4-CMA_Sept_25_S2.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/4-CMA-ans_Sept_25_S2.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 5: Auditing and Ethics<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/5-Audit_Sept_25_S2.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/5-Audit-ans_Sept_25_S2.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 6: Financial Management and Strategic Management<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/6-FM_Sept_25_S2.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/6-FM-ansSept_25_S2.pdf" target="_blank" rel="noopener">Answers</a></li>
+</ul></details>
+<details class="session"><summary>May 2025, Series I</summary><ul>
+<li>Paper 1: Advanced Accounting<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/1-acc-May_25_S1.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/1-acc-ans-May_25_S1.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 2: Corporate and Other Laws<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/2-Law_May_25_S1.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/2-law-May_25_S1.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 3: Taxation<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/3Tax_May_25_S1.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/3-tax-ans_May_25_S1.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 4: Cost and Management Accounting<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/4-CMA-May_25_S1.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/4-cMA-ans_May_25_S1.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 5: Auditing and Ethics<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/5-audit_May_25_S1.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/5-audit-ans_May_25_S1.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 6: Financial Management and Strategic Management<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/6-FM-May_25_S1.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/6-FM-ans-_May_25_S1.pdf" target="_blank" rel="noopener">Answers</a></li>
+</ul></details>
+<details class="session"><summary>May 2025, Series II</summary><ul>
+<li>Paper 1: Advanced Accounting<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/1-acc_May_25_S2.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/1-acc-ans_May_25_S2.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 2: Corporate and Other Laws<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/2-law_May_25_S2.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/2-law-ans_May_25_S2.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 3: Taxation<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/3-tax_May_25_S2.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/3-tax-ans_May_25_S2.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 4: Cost and Management Accounting<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/4-CMA_May_25_S2.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/4-CMA-ans_May_25_S2.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 5: Auditing and Ethics<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/5-audit_May_25_S2.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/5-audit-ans_May_25_S2.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 6: Financial Management and Strategic Management<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/6-FM_May_25_S2.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/6-FM-ans_May_25_S2.pdf" target="_blank" rel="noopener">Answers</a></li>
+</ul></details>
+<details class="session"><summary>January 2025, Series I</summary><ul>
+<li>Paper 1: Advanced Accounting<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/1-Acc_Jan_25_S1.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/1-Acc-ans_Jan_25_S1.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 2: Corporate and Other Laws<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/2-LAw_Jan_25_S1.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/2-Law-ans_Jan_25_S1.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 3: Taxation<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/3-Tax_Jan_25_S1.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/3-Tax-ans-Jan_25_S1.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 4: Cost and Management Accounting<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/4-CMA-Jan_25_S1.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/4-CMA-ans-Jan_25_S1.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 5: Auditing and Ethics<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/5-audit-Jan_25_S1.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/5-audit-ans-Jan_25_S1.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 6: Financial Management and Strategic Management<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/6-FM-Jan_25_S1.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/6-FM-ans-Jan_25_S1.pdf" target="_blank" rel="noopener">Answers</a></li>
+</ul></details>
+<details class="session"><summary>January 2025, Series II</summary><ul>
+<li>Paper 1: Advanced Accounting<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/1-acc_Jan_25_S2.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/1-acc-ans-Jan_25_S2.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 2: Corporate and Other Laws<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/2-law-Jan_25_S2.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/2-law-ans-Jan_25_S2.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 3: Taxation<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/3-tax-Jan_25_S2.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/3-Tax-ans_Jan_25_S2.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 4: Cost and Management Accounting<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/4-CMA-Jan_25_S2.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/4-CMA-ans-Jan_25_S2.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 5: Auditing and Ethics<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/5-audit_Jan_25_S2.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/5-audit-ans-Jan_25_S2.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 6: Financial Management and Strategic Management<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/6-FM-Jan_25_S2.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/6-FM-ans-Jan_25_S2.pdf" target="_blank" rel="noopener">Answers</a></li>
+</ul></details>
+<details class="session"><summary>September 2024, Series I</summary><ul>
+<li>Paper 1: Advanced Accounting<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/1-acc-MTP_Sept_24_S1.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/1-acc-ans-MTP_Sept_24_S1.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 2: Corporate and Other Laws<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/2-Law-MTP_Sept_24_S1.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/2-Law-ans-MTP_Sept_24_S1.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 3: Taxation<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/3-Tax-MTP_Sept_24_S1.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/3-Tax-ans-MTP_Sept_24_S1.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 4: Cost and Management Accounting<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/4-CMA-MTP_Sept_24_S1.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/4-CMA-ans-MTP_Sept_24_S1.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 5: Auditing and Ethics<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/5-Audit-MTP_Sept_24_S1.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/5-Audit-ans-MTP_Sept_24_S1.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 6: Financial Management and Strategic Management<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/6-FM-MTP_Sept_24_S1.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/6-FM-ans-MTP_Sept_24_S1.pdf" target="_blank" rel="noopener">Answers</a></li>
+</ul></details>
+<details class="session"><summary>September 2024, Series II</summary><ul>
+<li>Paper 1: Advanced Accounting<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/1-acc-MTP_Sept_24_S2.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/1-acc-ans-MTP_Sept_24_S2.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 2: Corporate and Other Laws<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/2-law-MTP_Sept_24_S2.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/2-law-ans-MTP_Sept_24_S2.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 3: Taxation<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/3-tax-MTP_Sept_24_S2.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/3-tax-ans-MTP_Sept_24_S2.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 4: Cost and Management Accounting<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/4-CMA-MTP_Sept_24_S2.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/4-CMA-ans-MTP_Sept_24_S2.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 5: Auditing and Ethics<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/5-Audit-MTP_Sept_24_S2.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/5-Audit-ans-MTP_Sept_24_S2.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 6: Financial Management and Strategic Management<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/6-FM-MTP_Sept_24_S2.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/6-FM-ans-MTP_Sept_24_S2.pdf" target="_blank" rel="noopener">Answers</a></li>
+</ul></details>
+<details class="session"><summary>May 2024, Series I</summary><ul>
+<li>Paper 1: Advanced Accounting<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/Advanced_Accounts_-_Questions_-_MTP_May24_S1.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/Advanced_Accounts_-_Answers_-_MTP_May24_S1.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 2: Corporate and Other Laws<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/Law_-_Questions_-_MTP_May24_S1.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/Law_-_Answers_-_MTP_May24_S1.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 3: Taxation<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/Taxation_-_Questions_-_MTP_May24_S1.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/Taxation_-_Answers_-_MTP_May24_S1.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 4: Cost and Management Accounting<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/Cost_Management_Accounting-Question_-_MTP_May24_S1.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/Cost_Management_Accounting-Answer_-_MTP_May24_S1.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 5: Auditing and Ethics<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/Auditing_Ethics-Question_-_MTP_May24_S1.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/Auditing_Ethics-Answer_-_MTP_May24_S1.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 6: Financial Management and Strategic Management<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/FM_SM-Question_-_MTP_May24_S1.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/FM_SM-Answer_-_MTP_May24_S1.pdf" target="_blank" rel="noopener">Answers</a></li>
+</ul></details>
+<details class="session"><summary>May 2024, Series II</summary><ul>
+<li>Paper 1: Advanced Accounting<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/Advanced_Accounts_-_Questions_MTP_May24_S2.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/Advanced_Accounts_-_Answers_MTP_May24_S2.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 2: Corporate and Other Laws<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/Law-Questions_MTP_May24_S2.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/Law-_Answer_MTP_May24_S2.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 3: Taxation<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/Taxation-_Question_MTP_May24_S2.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/Taxation-_Answer_MTP_May24_S2.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 4: Cost and Management Accounting<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/Cost_and_Management_Accounts-Questions_MTP_May24_S2.pdf" target="_blank" rel="noopener">Question paper</a></li>
+<li>Paper 5: Auditing and Ethics<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/Audit-Question_MTP_May24_S2.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/Audit-Answer_MTP_May24_S2.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 6: Financial Management and Strategic Management<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/FM_SM-Questions_MTP_May24_S2.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/FM_SM-Answer_MTP_May24_S2.pdf" target="_blank" rel="noopener">Answers</a></li>
+</ul></details>
+</details>
+<details class="group"><summary>MCQ Booklets</summary>
+<ul class="files">
+<li><a href="https://resource.cdn.icai.org/90933bos-aps4118-p1.pdf" target="_blank" rel="noopener">Paper 1: Advanced Accounting</a></li>
+<li><a href="https://resource.cdn.icai.org/90934bos-aps4118-p2.pdf" target="_blank" rel="noopener">Paper 2: Corporate and Other Laws</a></li>
+<li><a href="https://resource.cdn.icai.org/94513bos-aps4118-p2-corrigendum.pdf" target="_blank" rel="noopener">Paper 2 corrigendum</a></li>
+<li><a href="https://resource.cdn.icai.org/90935bos-aps4118-p3a.pdf" target="_blank" rel="noopener">Paper 3A: Income-tax</a></li>
+<li><a href="https://resource.cdn.icai.org/90936bos-aps4118-p3b.pdf" target="_blank" rel="noopener">Paper 3B: Goods and Services Tax</a></li>
+<li><a href="https://resource.cdn.icai.org/91699bos-aps4118-corrigendum.pdf" target="_blank" rel="noopener">Paper 3 corrigendum</a></li>
+<li><a href="https://resource.cdn.icai.org/90937bos-aps4118-p4.pdf" target="_blank" rel="noopener">Paper 4: Cost and Management Accounting</a></li>
+<li><a href="https://resource.cdn.icai.org/90938bos-aps4118-p5.pdf" target="_blank" rel="noopener">Paper 5: Auditing and Ethics</a></li>
+<li><a href="https://resource.cdn.icai.org/90939bos-aps4118-p6a.pdf" target="_blank" rel="noopener">Paper 6A: Financial Management</a></li>
+<li><a href="https://resource.cdn.icai.org/90940bos-aps4118-p6b.pdf" target="_blank" rel="noopener">Paper 6B: Strategic Management</a></li>
+</ul>
+</details>
+
   </section>
 
   <section id="ca-foundation">
     <h2>CA Foundation</h2>
-    <p class="empty">Study material will be added soon.</p>
+<details class="group"><summary><span class="ptitle">Prime Content <span class="vip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12l4 6-10 12L2 9zM2 9h20M11 3 8 9l4 12 4-12-3-6"/></svg>PREMIUM</span></span></summary>
+      <!-- add your premium resources here -->
+      <div class="soon">
+        <svg viewBox="0 0 120 110" aria-hidden="true">
+          <g class="buddy">
+            <path class="gem" d="M32 22h56l22 28-50 56L10 50z"/>
+            <path class="cut" d="M10 50h100M46 22 36 50M74 22l10 28"/>
+            <g class="eyes"><circle cx="47" cy="62" r="4.5"/><circle cx="73" cy="62" r="4.5"/></g>
+            <path class="smile" d="M50 73q10 10 20 0"/>
+          </g>
+          <path class="spark" d="M14 8l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/>
+          <path class="spark late" d="M106 4l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>
+        </svg>
+        <p>Prime Content is coming soon. Stay tuned!</p>
+      </div>
+</details>
+<details class="group"><summary>PYQs</summary>
+<details class="session"><summary>September 2026</summary><ul>
+<li><a href="https://resource.cdn.icai.org/94143bos-aps6246-fnd-sep2026-p1.pdf" target="_blank" rel="noopener">Paper 1: Accounting</a></li>
+<li><a href="https://resource.cdn.icai.org/94162bos-aps6246-fnd-sep2026-p2.pdf" target="_blank" rel="noopener">Paper 2: Business Laws</a></li>
+<li><a href="https://resource.cdn.icai.org/94179bos-aps6246-fnd-sep2026-p3.pdf" target="_blank" rel="noopener">Paper 3: Quantitative Aptitude</a></li>
+<li><a href="https://resource.cdn.icai.org/94331bos-aps6246-fnd-sep2026-p4.pdf" target="_blank" rel="noopener">Paper 4: Business Economics</a></li>
+</ul></details>
+<details class="session"><summary>May 2026</summary><ul>
+<li><a href="https://resource.cdn.icai.org/92236bos-aps5106-p1.pdf" target="_blank" rel="noopener">Paper 1: Accounting</a></li>
+<li><a href="https://resource.cdn.icai.org/92284bos-aps5106-p2.pdf" target="_blank" rel="noopener">Paper 2: Business Laws</a></li>
+</ul></details>
+<details class="session"><summary>January 2026</summary><ul>
+<li><a href="https://resource.cdn.icai.org/90640bos-aps4047-fnd-jan2026-p1.pdf" target="_blank" rel="noopener">Paper 1: Accounting</a></li>
+<li><a href="https://resource.cdn.icai.org/90641bos-aps4047-fnd-jan2026-p2.pdf" target="_blank" rel="noopener">Paper 2: Business Laws</a></li>
+</ul></details>
+<details class="session"><summary>September 2025</summary><ul>
+<li><a href="https://resource.cdn.icai.org/88313bos-aps2395-fnd-sep2025-p1.pdf" target="_blank" rel="noopener">Paper 1: Accounting</a></li>
+<li><a href="https://resource.cdn.icai.org/88339bos-aps2395-fnd-sep2025-p2.pdf" target="_blank" rel="noopener">Paper 2: Business Laws</a></li>
+</ul></details>
+<details class="session"><summary>May 2025</summary><ul>
+<li><a href="https://resource.cdn.icai.org/85933bos-aps655-fnd-acc-p1.pdf" target="_blank" rel="noopener">Paper 1: Accounting</a></li>
+<li><a href="https://resource.cdn.icai.org/85949bos-aps655-fnd-bl-p1.pdf" target="_blank" rel="noopener">Paper 2: Business Laws</a></li>
+</ul></details>
+<details class="session"><summary>January 2025</summary><ul>
+<li><a href="https://resource.cdn.icai.org/84047bos130125.pdf" target="_blank" rel="noopener">Paper 1: Accounting</a></li>
+<li><a href="https://resource.cdn.icai.org/84098bos67816.pdf" target="_blank" rel="noopener">Paper 2: Business Laws</a></li>
+</ul></details>
+<details class="session"><summary>September 2024</summary><ul>
+<li><a href="https://resource.cdn.icai.org/82221bos66272-p1.pdf" target="_blank" rel="noopener">Paper 1: Accounting</a></li>
+<li><a href="https://resource.cdn.icai.org/82222bos66272-p2.pdf" target="_blank" rel="noopener">Paper 2: Business Laws</a></li>
+</ul></details>
+<details class="session"><summary>June 2024</summary><ul>
+<li><a href="https://resource.cdn.icai.org/80830bos65028.pdf" target="_blank" rel="noopener">Paper 1: Accounting</a></li>
+<li><a href="https://resource.cdn.icai.org/80839bos65047.pdf" target="_blank" rel="noopener">Paper 2: Business Laws</a></li>
+</ul></details>
+</details>
+<details class="group"><summary>RTPs</summary>
+<details class="session"><summary>January 2027</summary><ul>
+<li><a href="https://resource.cdn.icai.org/94700bos-aps6578-p1.pdf" target="_blank" rel="noopener">Paper 1: Accounting</a></li>
+<li><a href="https://resource.cdn.icai.org/94701bos-aps6578-p2.pdf" target="_blank" rel="noopener">Paper 2: Business Laws</a></li>
+<li><a href="https://resource.cdn.icai.org/94702bos-aps6578-p3.pdf" target="_blank" rel="noopener">Paper 3: Quantitative Aptitude</a></li>
+<li><a href="https://resource.cdn.icai.org/94703bos-aps6578-p4.pdf" target="_blank" rel="noopener">Paper 4: Business Economics</a></li>
+<li><a href="https://resource.cdn.icai.org/94699bos-aps6578-rtp-jan2027.pdf" target="_blank" rel="noopener">All papers in one PDF</a></li>
+</ul></details>
+<details class="session"><summary>September 2026</summary><ul>
+<li><a href="https://resource.cdn.icai.org/92817bos-rtp-fnd-sep2026-p1.pdf" target="_blank" rel="noopener">Paper 1: Accounting</a></li>
+<li><a href="https://resource.cdn.icai.org/92774bos-rtp-fnd-sep2026-p2.pdf" target="_blank" rel="noopener">Paper 2: Business Laws</a></li>
+<li><a href="https://resource.cdn.icai.org/92775bos-rtp-fnd-sep2026-p3.pdf" target="_blank" rel="noopener">Paper 3: Quantitative Aptitude</a></li>
+<li><a href="https://resource.cdn.icai.org/92776bos-rtp-fnd-sep2026-p4.pdf" target="_blank" rel="noopener">Paper 4: Business Economics</a></li>
+<li><a href="https://resource.cdn.icai.org/93081bos-rtp-fnd-sep2026-grp-wise.pdf" target="_blank" rel="noopener">Disclaimer</a></li>
+</ul></details>
+<details class="session"><summary>May 2026</summary><ul>
+<li><a href="https://resource.cdn.icai.org/91017bos-aps4251-fnd-p1.pdf" target="_blank" rel="noopener">Paper 1: Accounting</a></li>
+<li><a href="https://resource.cdn.icai.org/91003bos-aps4251-fnd-p2.pdf" target="_blank" rel="noopener">Paper 2: Business Laws</a></li>
+<li><a href="https://resource.cdn.icai.org/91004bos-aps4251-fnd-p3.pdf" target="_blank" rel="noopener">Paper 3: Quantitative Aptitude</a></li>
+<li><a href="https://resource.cdn.icai.org/91005bos-aps4251-fnd-p4.pdf" target="_blank" rel="noopener">Paper 4: Business Economics</a></li>
+<li><a href="https://resource.cdn.icai.org/91051bos-aps4251-fnd-frtp.pdf" target="_blank" rel="noopener">All papers in one PDF</a></li>
+</ul></details>
+<details class="session"><summary>January 2026</summary><ul>
+<li><a href="https://resource.cdn.icai.org/88841bos-aps2791-p1.pdf" target="_blank" rel="noopener">Paper 1: Accounting</a></li>
+<li><a href="https://resource.cdn.icai.org/88842bos-aps2791-p2.pdf" target="_blank" rel="noopener">Paper 2: Business Laws</a></li>
+<li><a href="https://resource.cdn.icai.org/88843bos-aps2791-p3.pdf" target="_blank" rel="noopener">Paper 3: Quantitative Aptitude</a></li>
+<li><a href="https://resource.cdn.icai.org/88844bos-aps2791-p4.pdf" target="_blank" rel="noopener">Paper 4: Business Economics</a></li>
+<li><a href="https://resource.cdn.icai.org/89162bos-aps2791-fnd-rtp.pdf" target="_blank" rel="noopener">All papers in one PDF</a></li>
+</ul></details>
+<details class="session"><summary>September 2025</summary><ul>
+<li><a href="https://resource.cdn.icai.org/86491bos-aps1065-rtp-fnd-sep2025-acc.pdf" target="_blank" rel="noopener">Paper 1: Accounting</a></li>
+<li><a href="https://resource.cdn.icai.org/86492bos-aps1065-rtp-fnd-sep2025-bussiness-law.pdf" target="_blank" rel="noopener">Paper 2: Business Laws</a></li>
+<li><a href="https://resource.cdn.icai.org/86493bos-aps1065-rtp-fnd-sep2025-quantative-apti.pdf" target="_blank" rel="noopener">Paper 3: Quantitative Aptitude</a></li>
+<li><a href="https://resource.cdn.icai.org/86494bos-aps1065-rtp-fnd-sep2025-bussiness-eco.pdf" target="_blank" rel="noopener">Paper 4: Business Economics</a></li>
+<li><a href="https://resource.cdn.icai.org/86817bos-aps1344-rtp-fnd-sep2025.pdf" target="_blank" rel="noopener">All papers in one PDF</a></li>
+</ul></details>
+<details class="session"><summary>May 2025</summary><ul>
+<li><a href="https://resource.cdn.icai.org/84648bos68212.pdf" target="_blank" rel="noopener">Paper 1: Accounting</a></li>
+<li><a href="https://resource.cdn.icai.org/84644bos270225-p2.pdf" target="_blank" rel="noopener">Paper 2: Business Laws</a></li>
+<li><a href="https://resource.cdn.icai.org/84645bos270225-p3.pdf" target="_blank" rel="noopener">Paper 3: Quantitative Aptitude</a></li>
+<li><a href="https://resource.cdn.icai.org/84646bos270225-p4.pdf" target="_blank" rel="noopener">Paper 4: Business Economics</a></li>
+</ul></details>
+<details class="session"><summary>January 2025</summary><ul>
+<li><a href="https://resource.cdn.icai.org/82845bos66922-p1.pdf" target="_blank" rel="noopener">Paper 1: Accounting</a></li>
+<li><a href="https://resource.cdn.icai.org/82846bos66922-p2.pdf" target="_blank" rel="noopener">Paper 2: Business Laws</a></li>
+<li><a href="https://resource.cdn.icai.org/82847bos66922-p3.pdf" target="_blank" rel="noopener">Paper 3: Quantitative Aptitude</a></li>
+<li><a href="https://resource.cdn.icai.org/82848bos66922-p4.pdf" target="_blank" rel="noopener">Paper 4: Business Economics</a></li>
+</ul></details>
+<details class="session"><summary>September 2024</summary><ul>
+<li><a href="https://resource.cdn.icai.org/81103bos65316-p1.pdf" target="_blank" rel="noopener">Paper 1: Accounting</a></li>
+<li><a href="https://resource.cdn.icai.org/81104bos65316-p2.pdf" target="_blank" rel="noopener">Paper 2: Business Laws</a></li>
+<li><a href="https://resource.cdn.icai.org/81105bos65316-p3.pdf" target="_blank" rel="noopener">Paper 3: Quantitative Aptitude</a></li>
+<li><a href="https://resource.cdn.icai.org/81106bos65316-p4.pdf" target="_blank" rel="noopener">Paper 4: Business Economics</a></li>
+</ul></details>
+<details class="session"><summary>June 2024</summary><ul>
+<li><a href="https://resource.cdn.icai.org/79520bos63500-p1.pdf" target="_blank" rel="noopener">Paper 1: Accounting</a></li>
+<li><a href="https://resource.cdn.icai.org/79521bos63500-p2.pdf" target="_blank" rel="noopener">Paper 2: Business Laws</a></li>
+</ul></details>
+</details>
+<details class="group"><summary>MTPs</summary>
+<details class="session"><summary>January 2027, Series I</summary><ul>
+<li>Paper 1: Accounting<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/Zeroinfy_CA_Foundation_Jan_2027_MTP_Series_1_Accounting_Question.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/Zeroinfy_CA_Foundation_Jan_2027_MTP_Series_1_Accounting_Suggested_Answers.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 2: Business Laws<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/Zeroinfy_CA_Foundation_Jan_2027_MTP_Series_1_Business_Laws_Question.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/Zeroinfy_CA_Foundation_Jan_2027_MTP_Series_1_Business_Laws_Answers.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 3: Quantitative Aptitude<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/Zeroinfy_CA_Foundation_Jan_2027_MTP_Series_1_Quantitative_Aptitude_Question.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/Zeroinfy_CA_Foundation_Jan_2027_MTP_Series_1_Quantitative_Aptitude_Answer_Key.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 4: Business Economics<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/Zeroinfy_CA_Foundation_Jan_2027_MTP_Series_1_Business_Economics_Question.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/Zeroinfy_CA_Foundation_Jan_2027_MTP_Series_1_Business_Economics_Answer_Key.pdf" target="_blank" rel="noopener">Answers</a></li>
+</ul></details>
+<details class="session"><summary>January 2027, Series II</summary><ul>
+<li>Paper 1: Accounting<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/Zeroinfy_Jan_2027_MTP_Series_2_Foundation_Accounting_Question.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/Zeroinfy_Jan_2027_MTP_Series_2_Foundation_Accounting_Suggested_Answers.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 2: Business Laws<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/Zeroinfy_CA_Foundation_Jan_2027_MTP_Series_2_Business_Laws_Question.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/Zeroinfy_CA_Foundation_Jan_2027_MTP_Series_2_Business_Laws_Suggested_Answers.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 3: Quantitative Aptitude<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/Zeroinfy_CA_Foundation_Jan_2027_MTP_Series_2_Quantitative_Aptitude_Question.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/Zeroinfy_CA_Foundation_Jan_2027_MTP_Series_2_Quantitative_Aptitude_Answer_Key.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 4: Business Economics<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/Zeroinfy_CA_Foundation_Jan_2027_MTP_Series_2_Business_Economics_Question.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/Zeroinfy_CA_Foundation_Jan_2027_MTP_Series_2_Business_Economics_Suggested_Answers.pdf" target="_blank" rel="noopener">Answers</a></li>
+</ul></details>
+<details class="session"><summary>September 2026, Series I</summary><ul>
+<li>Paper 1: Accounting<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/MTP-sept-2026-Accounting-series-1.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/mtp-sept-2026-Accounting-series-1-answer.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 2: Business Laws<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/MTP-sept-2026-Business-Law-series-1.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/MTP-sept-2026-Business-Law-series-1-Solution.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 3: Quantitative Aptitude<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/MTP-sept-2026-QA-series-1.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/MTP-sept-2026-QA-series-1-Answer-key.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 4: Business Economics<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/MTP-sept-2026-ECO-series-1.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/MTP-sept-2026-ECO-series-1-solution.pdf" target="_blank" rel="noopener">Answers</a></li>
+</ul></details>
+<details class="session"><summary>September 2026, Series II</summary><ul>
+<li>Paper 1: Accounting<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/MTP_Sept_2026_Accounting_Series_2.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/MTP_Sept_2026_Accounting_Series_2_Answer.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 2: Business Laws<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/MTP_Series_2_Paper_2_Foundation_Questions.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/MTP_Series_2_Paper_2_Foundation_Answers.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 3: Quantitative Aptitude<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/MTP_Sept_2026_QA_Series_2.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/MTP_Sept_2026_QA_Series_2_Answer.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 4: Business Economics<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/MTP__Economics_QUESTIONS__Series_2.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/MTP_Economics__ANSWERS_Series_2.pdf" target="_blank" rel="noopener">Answers</a></li>
+</ul></details>
+<details class="session"><summary>May 2026, Series I</summary><ul>
+<li>Paper 1: Accounting<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/MTP_May_2026_S1_F_Acc_Q.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/MTP_May_2026_S1_F_Acc_Ans.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 2: Business Laws<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/MTP_May_2026_S1_F_Law_Q.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/MTP_May_2026_S1_F_Law_Ans.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 3: Quantitative Aptitude<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/MTP_May_2026_S1_F_QA_Q.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/MTP_May_2026_S1_F_QA_Ans.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 4: Business Economics<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/MTP_May_2026_S1_F_Eco_Q.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/MTP_May_2026_S1_F_Eco_Ans.pdf" target="_blank" rel="noopener">Answers</a></li>
+</ul></details>
+<details class="session"><summary>May 2026, Series II</summary><ul>
+<li>Paper 1: Accounting<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/MTP_M-26_S2_Found_Acc_Q.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/MTP_M-26_S2_Found_Acc_Ans.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 2: Business Laws<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/MTP_M-26_S2_Found_Law_Q.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/MTP_M-26_S2_Found_LAw_Ans.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 3: Quantitative Aptitude<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/MTP_M-26_S2_Found_QA_Q.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/MTP_M-26_S2_Found_QA_Ans.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 4: Business Economics<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/MTP_M-26_S2_Found_Eco_Q.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/MTP_M-26_S2_Found_Eco_Ans.pdf" target="_blank" rel="noopener">Answers</a></li>
+</ul></details>
+<details class="session"><summary>January 2026, Series I</summary><ul>
+<li>Paper 1: Accounting<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/Acc-MTP-Q.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/Acc-MTP-A.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 2: Business Laws<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/Law-MTP-Q.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/Law-MTP-A.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 3: Quantitative Aptitude<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/QA-MTP-Q.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/QA-MTP-A.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 4: Business Economics<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/Eco-MTP-Q.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/Eco-MTP-A.pdf" target="_blank" rel="noopener">Answers</a></li>
+</ul></details>
+<details class="session"><summary>January 2026, Series II</summary><ul>
+<li>Paper 1: Accounting<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/Accounts-Series-2-Questions.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/Accounts-Series-2-Answers.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 2: Business Laws<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/Law-Series-2-Questions.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/Law-Series-2-Answers.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 3: Quantitative Aptitude<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/Quantitative-Aptitude-Series-2-Questions.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/Quantitative-Aptitude-Series-2-Answers.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 4: Business Economics<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/Business-Economics-Series-2-Question.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/Business-Economics-Series-2-Answers.pdf" target="_blank" rel="noopener">Answers</a></li>
+</ul></details>
+<details class="session"><summary>September 2025, Series I</summary><ul>
+<li>Paper 1: Accounting<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/1.-Acc-1.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/1.-Acc-ans-1.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 2: Business Laws<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/2-Business-Law.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/2-Business-Law-ans.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 3: Quantitative Aptitude<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/3-QA.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/3-QA-ans.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 4: Business Economics<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/4-Busi-Eco.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/4-Busi-Eco-ans.pdf" target="_blank" rel="noopener">Answers</a></li>
+</ul></details>
+<details class="session"><summary>September 2025, Series II</summary><ul>
+<li>Paper 1: Accounting<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/1.-Acc_-_MTP_Sept_S2.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/1.-Acc-ans_MTP_Sept_S2.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 2: Business Laws<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/2.-Law-Q_MTP_Sept_S2.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/2.-Law-A_MTP_Sept_S2.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 3: Quantitative Aptitude<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/3.-QA-Q_MTP_Sept_S2.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/3.-QA-A_MTP_Sept_S2.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 4: Business Economics<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/4.-Eco-Q_MTP_Sept_S2.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/4.-Eco-A_MTP_Sept_S2.pdf" target="_blank" rel="noopener">Answers</a></li>
+</ul></details>
+<details class="session"><summary>May 2025, Series I</summary><ul>
+<li>Paper 1: Accounting<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/1.-acc-1_3a45f31c-c71b-4f86-ad6d-6af0a5f31429.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/1-Acc-ans-1.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 2: Business Laws<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/2.-Busin-Law.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/2.-Busin-Law-ans.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 3: Quantitative Aptitude<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/3-QA-2.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/3-QA-ans-2.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 4: Business Economics<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/4-Busi-Eco-2.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/4-Busi-Eco-ans-1.pdf" target="_blank" rel="noopener">Answers</a></li>
+</ul></details>
+<details class="session"><summary>May 2025, Series II</summary><ul>
+<li>Paper 1: Accounting<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/1.-acc_S2_May_25.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/1.-acc-ans_S2_May_25.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 2: Business Laws<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/2-Busi-Law_S2_May_25.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/2-Busi-Law-ans_S2_May_25.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 3: Quantitative Aptitude<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/3-QA-1_S2_May_25.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/3-QA-ans-1_S2_May_25.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 4: Business Economics<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/4-Busi-Eco-1_S2_May_25.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/4-Busi-eco-ans_S2_May_25.pdf" target="_blank" rel="noopener">Answers</a></li>
+</ul></details>
+<details class="session"><summary>January 2025, Series I</summary><ul>
+<li>Paper 1: Accounting<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/1-acc-6.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/1-acc-ans-5.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 2: Business Laws<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/2-Busi-Law-2.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/2-Busi-Law-ans-2.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 3: Quantitative Aptitude<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/3-QA-4.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/3-QA-ans-4.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 4: Business Economics<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/4-Busi-Eco-3.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/4-Busi-Eco-ans-2.pdf" target="_blank" rel="noopener">Answers</a></li>
+</ul></details>
+<details class="session"><summary>January 2025, Series II</summary><ul>
+<li>Paper 1: Accounting<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/1-acc-5_MTP_jan_25_S2.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/1-Acc-ans-2_MTP_jan_25_S2.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 2: Business Laws<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/2-Busi-Law-1_MTP_jan_25_S2.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/2-Busi-Law-ans-1_MTP_jan_25_S2.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 3: Quantitative Aptitude<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/3-QA-3_MTP_jan_25_S2.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/3-QA-ans-3_MTP_jan_25_S2.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 4: Business Economics<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/4-Busi-ECO_MTP_jan_25_S2.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/4-Busi-ECO-ans_MTP_jan_25_S2.pdf" target="_blank" rel="noopener">Answers</a></li>
+</ul></details>
+<details class="session"><summary>September 2024, Series I</summary><ul>
+<li>Paper 1: Accounting<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/1-acc-8.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/1-acc-ans-6.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 2: Business Laws<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/2-Busi-Law-4.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/2-Busi-Law-ans-4.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 3: Quantitative Aptitude<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/3-QA-5.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/3-QA-ans-5.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 4: Business Economics<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/4-Busi-Eco-5.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/4-Busi-Eco-ans-4.pdf" target="_blank" rel="noopener">Answers</a></li>
+</ul></details>
+<details class="session"><summary>September 2024, Series II</summary><ul>
+<li>Paper 1: Accounting<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/1-acc-MTP-2-Sept-2024-Exam.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/1-Acc-ans-MTP-2-Sept-2024-Exam.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 2: Business Laws<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/2-Busi-Law-MTP-2-Sept-2024-Exam.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/2-Busi-Law-ans-MTP-2-Sept-2024-Exam.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 3: Quantitative Aptitude<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/CA-Found-QA-Q_MTP-2-Sept-2024-Exam.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/CA-Found-QA-A-MTP-2-Sept-2024-Exam.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 4: Business Economics<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/4-Busi-Eco-MTP-2-Sept-2024-Exam.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/4-Busi-Eco-ans-MTP-2-Sept-2024-Exam.pdf" target="_blank" rel="noopener">Answers</a></li>
+</ul></details>
+<details class="session"><summary>June 2024, Series I</summary><ul>
+<li>Paper 1: Accounting<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/1-acc-10.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/1-acc-ans-8.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 2: Business Laws<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/2-Busi-Law-7.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/2-Busi-Law-ans-7.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 3: Quantitative Aptitude<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/3-QA-8.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/3-QA-ans-8.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 4: Business Economics<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/4-Busi-Eco-8.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/4-Busi-Eco-ans-7.pdf" target="_blank" rel="noopener">Answers</a></li>
+</ul></details>
+<details class="session"><summary>June 2024, Series II</summary><ul>
+<li>Paper 1: Accounting<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/1-acc-MTP-2-June-2024-Exam.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/1-acc-ans-MTP-2-June-2024-Exam.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 2: Business Laws<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/2-Busi-Law-MTP-2-June-2024-Exam.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/2-Busi-Law-ans-MTP-2-June-2024-Exam.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 3: Quantitative Aptitude<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/3-QA-MTP-2-June-2024-Exam.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/3-QA-ans-MTP-2-June-2024-Exam.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 4: Business Economics<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/4-Busi-Eco-MTP-2-June-2024-Exam.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/4-Busi-Eco-ans-MTP-2-June-2024-Exam.pdf" target="_blank" rel="noopener">Answers</a></li>
+</ul></details>
+<details class="session"><summary>June 2024, Series III</summary><ul>
+<li>Paper 1: Accounting<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/1-Acc-MTP-3-June-2024-Exam.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/1-Acc-ans_MTP-3-June-2024-Exam.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 2: Business Laws<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/2-Busi-Law-MTP-3-June-2024-Exam.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/2-Busi-Law-ans-MTP-3-June-2024-Exam.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 3: Quantitative Aptitude<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/3-QA-MTP-3-June-2024-Exam.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/3-QA-ans-MTP-3-June-2024-Exam.pdf" target="_blank" rel="noopener">Answers</a></li>
+<li>Paper 4: Business Economics<br><a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/4-Busi-Eco-MTP-3-June-2024-Exam.pdf" target="_blank" rel="noopener">Question paper</a> &nbsp; <a href="https://cdn.shopify.com/s/files/1/0023/3200/0311/files/4-Busi-Eco-ans-MTP-3-June-2024-Exam.pdf" target="_blank" rel="noopener">Answers</a></li>
+</ul></details>
+</details>
+
   </section>
 
   <section id="cma-final">
     <h2>CMA Final</h2>
+<details class="group"><summary><span class="ptitle">Prime Content <span class="vip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12l4 6-10 12L2 9zM2 9h20M11 3 8 9l4 12 4-12-3-6"/></svg>PREMIUM</span></span></summary>
+      <!-- add your premium resources here -->
+      <div class="soon">
+        <svg viewBox="0 0 120 110" aria-hidden="true">
+          <g class="buddy">
+            <path class="gem" d="M32 22h56l22 28-50 56L10 50z"/>
+            <path class="cut" d="M10 50h100M46 22 36 50M74 22l10 28"/>
+            <g class="eyes"><circle cx="47" cy="62" r="4.5"/><circle cx="73" cy="62" r="4.5"/></g>
+            <path class="smile" d="M50 73q10 10 20 0"/>
+          </g>
+          <path class="spark" d="M14 8l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/>
+          <path class="spark late" d="M106 4l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>
+        </svg>
+        <p>Prime Content is coming soon. Stay tuned!</p>
+      </div>
+</details>
     <details class="group"><summary>PYQs</summary>
 <details class="session"><summary>December 2026</summary><ul><li><a href="https://cdn.icmai.in/upload/students/QuestionPaper/December_2026/Syllabus_2022/33bf8134-3800-45b0-842a-dffd9537b214_QP_P_13_DEC_2026.pdf" target="_blank" rel="noopener">Paper 13: Corporate Laws and Economic Laws</a></li>
 <li><a href="https://cdn.icmai.in/upload/students/QuestionPaper/December_2026/Syllabus_2022/62750c22-6aac-4e7e-8537-68f1a27b4b5b_QP_P_14_DEC_2026.pdf" target="_blank" rel="noopener">Paper 14: Strategic Financial Management</a></li>
@@ -683,6 +1318,74 @@
 <details class="session"><summary>December 2024</summary><ul><li><a href="https://icmai.in/ClntStudents/ClntQuestionPaperList?menuId=4" target="_blank" rel="noopener">All papers (opens ICMAI’s page)</a></li>
 </ul></details>
 <details class="session"><summary>June 2024</summary><ul><li><a href="https://icmai.in/ClntStudents/ClntQuestionPaperList?menuId=5" target="_blank" rel="noopener">All papers (opens ICMAI’s page)</a></li>
+</ul></details>
+</details>
+  </section>
+
+  <section id="cma-inter">
+    <h2>CMA Intermediate</h2>
+<details class="group"><summary><span class="ptitle">Prime Content <span class="vip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12l4 6-10 12L2 9zM2 9h20M11 3 8 9l4 12 4-12-3-6"/></svg>PREMIUM</span></span></summary>
+      <!-- add your premium resources here -->
+      <div class="soon">
+        <svg viewBox="0 0 120 110" aria-hidden="true">
+          <g class="buddy">
+            <path class="gem" d="M32 22h56l22 28-50 56L10 50z"/>
+            <path class="cut" d="M10 50h100M46 22 36 50M74 22l10 28"/>
+            <g class="eyes"><circle cx="47" cy="62" r="4.5"/><circle cx="73" cy="62" r="4.5"/></g>
+            <path class="smile" d="M50 73q10 10 20 0"/>
+          </g>
+          <path class="spark" d="M14 8l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/>
+          <path class="spark late" d="M106 4l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>
+        </svg>
+        <p>Prime Content is coming soon. Stay tuned!</p>
+      </div>
+</details>
+<details class="group"><summary>PYQs</summary>
+<details class="session"><summary>December 2026</summary><ul>
+<li><a href="https://icmai.in/ClntStudents/ClntQuestionPaperList?menuId=29" target="_blank" rel="noopener">All papers (opens ICMAI’s page)</a></li>
+</ul></details>
+<details class="session"><summary>June 2026</summary><ul>
+<li><a href="https://icmai.in/ClntStudents/ClntQuestionPaperList?menuId=1" target="_blank" rel="noopener">All papers (opens ICMAI’s page)</a></li>
+</ul></details>
+<details class="session"><summary>December 2025</summary><ul>
+<li><a href="https://icmai.in/ClntStudents/ClntQuestionPaperList?menuId=2" target="_blank" rel="noopener">All papers (opens ICMAI’s page)</a></li>
+</ul></details>
+<details class="session"><summary>June 2025</summary><ul>
+<li><a href="https://icmai.in/ClntStudents/ClntQuestionPaperList?menuId=3" target="_blank" rel="noopener">All papers (opens ICMAI’s page)</a></li>
+</ul></details>
+<details class="session"><summary>December 2024</summary><ul>
+<li><a href="https://icmai.in/ClntStudents/ClntQuestionPaperList?menuId=4" target="_blank" rel="noopener">All papers (opens ICMAI’s page)</a></li>
+</ul></details>
+<details class="session"><summary>June 2024</summary><ul>
+<li><a href="https://icmai.in/ClntStudents/ClntQuestionPaperList?menuId=5" target="_blank" rel="noopener">All papers (opens ICMAI’s page)</a></li>
+</ul></details>
+</details>
+  </section>
+
+  <section id="cma-foundation">
+    <h2>CMA Foundation</h2>
+<details class="group"><summary><span class="ptitle">Prime Content <span class="vip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12l4 6-10 12L2 9zM2 9h20M11 3 8 9l4 12 4-12-3-6"/></svg>PREMIUM</span></span></summary>
+      <!-- add your premium resources here -->
+      <div class="soon">
+        <svg viewBox="0 0 120 110" aria-hidden="true">
+          <g class="buddy">
+            <path class="gem" d="M32 22h56l22 28-50 56L10 50z"/>
+            <path class="cut" d="M10 50h100M46 22 36 50M74 22l10 28"/>
+            <g class="eyes"><circle cx="47" cy="62" r="4.5"/><circle cx="73" cy="62" r="4.5"/></g>
+            <path class="smile" d="M50 73q10 10 20 0"/>
+          </g>
+          <path class="spark" d="M14 8l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/>
+          <path class="spark late" d="M106 4l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>
+        </svg>
+        <p>Prime Content is coming soon. Stay tuned!</p>
+      </div>
+</details>
+<details class="group"><summary>PYQs</summary>
+<details class="session"><summary>December 2026</summary><ul>
+<li><a href="https://icmai.in/ClntStudents/ClntQuestionPaperList?menuId=29" target="_blank" rel="noopener">All papers (opens ICMAI’s page)</a></li>
+</ul></details>
+<details class="session"><summary>June 2026</summary><ul>
+<li><a href="https://icmai.in/ClntStudents/ClntQuestionPaperList?menuId=1" target="_blank" rel="noopener">All papers (opens ICMAI’s page)</a></li>
 </ul></details>
 </details>
   </section>
@@ -731,22 +1434,26 @@
   </section>
 
   <section id="connect">
-    <h2>Connect</h2>
-    <div class="cards">
-      <article class="card">
-        <span class="tag">Appreciation</span>
-        <h3>Thank You</h3>
-        <p class="price"><span>&#8377;</span>1</p>
-        <a class="btn" href="https://rzp.io/rzp/Oc7XsoY" target="_blank" rel="noopener noreferrer">Thank &#8377;1</a>
-      </article>
-
-      <article class="card">
-        <span class="tag">1-on-1</span>
-        <h3>27 Connect</h3>
-        <p class="price"><span>&#8377;</span>2,500</p>
-        <ul><li>60 Minutes Video Call</li></ul>
-        <a class="btn" href="https://rzp.io/rzp/gZgvmx64" target="_blank" rel="noopener noreferrer">Book 27 Connect</a>
-      </article>
+    <div class="connect">
+      <h2>Connect</h2>
+      <p class="intro">Support 27ed, or book a private one-on-one session.</p>
+      <div class="plans">
+        <article class="plan">
+          <h3>Thank You</h3>
+          <p class="about">A small token of appreciation for 27ed.</p>
+          <p class="amount">&#8377;1<span>one time</span></p>
+          <ul><li>Show your support</li></ul>
+          <a class="buy" href="https://rzp.io/rzp/Oc7XsoY" target="_blank" rel="noopener noreferrer">Thank &#8377;1</a>
+        </article>
+        <article class="plan main">
+          <h3>27 Connect</h3>
+          <p class="about">A private, one-on-one session.</p>
+          <p class="amount">&#8377;2,500<span>per session</span></p>
+          <ul><li>60 Minutes Private Call</li></ul>
+          <a class="buy" href="https://rzp.io/rzp/gZgvmx64" target="_blank" rel="noopener noreferrer">Book 27 Connect</a>
+        </article>
+      </div>
+      <p class="safe">Payments open securely on Razorpay.</p>
     </div>
   </section>
 </main>
