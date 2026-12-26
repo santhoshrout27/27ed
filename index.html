@@ -334,7 +334,7 @@
   @keyframes soon-twinkle { 0%, 100% { transform: scale(.4); opacity: .3; } 50% { transform: scale(1); opacity: 1; } }
   @media (prefers-reduced-motion: reduce) { .soon * { animation: none !important; } }
 
-  /* Founder badge: rocket, colours fade one into the next */
+  /* Founder and co-founder badge: rocket, colours fade one into the next */
   #badge { display: inline-flex; align-items: center; gap: 8px; height: 28px; padding: 0 11px; border-radius: 8px; color: #fff; font-size: .85rem; font-weight: 500; background: #5b92b9; animation: founder 15s linear infinite; }
   #badge svg { width: 16px; height: 16px; fill: currentColor; }
   @keyframes founder { 0%,100% { background-color: #5b92b9; } 20% { background-color: #d13838; } 40% { background-color: #7156da; } 60% { background-color: #e3c245; } 80% { background-color: #6fa956; } }
@@ -381,7 +381,7 @@
     </div>
     <a href="#connect">Connect</a>
     <div id="userBox">
-      <button type="button" id="auth" hidden><span id="authName">Sign in</span><span id="badge" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M22 2c-6 0-10.500 2.500-13.500 7H4.500L1 14.500l5 .5 3 3 .5 5 5.5-3.500v-4C19.500 12.500 22 8 22 2zm-6.500 4.500a2 2 0 1 1 0 4 2 2 0 0 1 0-4z"/><path d="M5 16.500c-2.500.5-3.500 2.500-3.500 6 3.500 0 5.500-1 6-3.500z"/></svg>Founder</span></button>
+      <button type="button" id="auth" hidden><span id="authName">Sign in</span><span id="badge" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M22 2c-6 0-10.500 2.500-13.500 7H4.500L1 14.500l5 .5 3 3 .5 5 5.5-3.500v-4C19.500 12.500 22 8 22 2zm-6.500 4.500a2 2 0 1 1 0 4 2 2 0 0 1 0-4z"/><path d="M5 16.500c-2.500.5-3.500 2.500-3.500 6 3.500 0 5.500-1 6-3.500z"/></svg><span id="badgeText">Founder</span></span></button>
       <div id="userMenu" hidden><div>
         <button type="button" id="openSettings">Account settings</button>
         <button type="button" id="signOut">Sign out</button>
@@ -2140,7 +2140,10 @@ async function start() {
     username = name;
     label(name || "Set username");
     // usernames are unique ignoring case, so only one account can match
-    el("badge").hidden = name.toLowerCase() !== "santhoshrout";
+    const who = name.toLowerCase();
+    const role = who === "santhoshrout" ? "Founder" : who === "sandhyarout" ? "Co-founder" : "";
+    el("badgeText").textContent = role;
+    el("badge").hidden = !role;
   }
   function openProfile() {
     menu.hidden = true;
